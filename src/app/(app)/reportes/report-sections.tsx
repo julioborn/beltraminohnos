@@ -1,12 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatUsd } from "@/lib/format";
 import { ClienteIcon, VendedorIcon, ZonaIcon, ProductoIcon } from "@/components/report-icons";
 import { Bar3DChart } from "@/components/bar-chart-3d";
 import type { AggregateRow } from "@/lib/reports/aggregate";
 
 type SectionKey = "cliente" | "vendedor" | "zona" | "producto";
+
+function isSectionKey(v: string | undefined): v is SectionKey {
+  return v === "cliente" || v === "vendedor" || v === "zona" || v === "producto";
+}
 
 const SECTIONS: { key: SectionKey; label: string; icon: React.ReactNode }[] = [
   { key: "cliente", label: "Ventas por cliente", icon: <ClienteIcon /> },
@@ -24,13 +28,24 @@ export function ReportSections({
   porVendedor,
   porZona,
   porProducto,
+  initialSection,
 }: {
   porCliente: AggregateRow[];
   porVendedor: AggregateRow[];
   porZona: AggregateRow[];
   porProducto: AggregateRow[];
+  initialSection?: string;
 }) {
-  const [open, setOpen] = useState<SectionKey | null>(null);
+  const [open, setOpen] = useState<SectionKey | null>(isSectionKey(initialSection) ? initialSection : null);
+
+  // El formulario de fecha de la página (server) tiene un input oculto
+  // "section" para que al filtrar no se pierda la sección que estaba
+  // abierta — se sincroniza acá en vez de levantar todo el form a este
+  // componente, que si no tendría que recibir desde/hasta/hasFilter también.
+  useEffect(() => {
+    const input = document.getElementById("section") as HTMLInputElement | null;
+    if (input) input.value = open ?? "";
+  }, [open]);
 
   function toggle(key: SectionKey) {
     setOpen((prev) => (prev === key ? null : key));

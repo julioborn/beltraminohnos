@@ -16,7 +16,7 @@ import { ReportSections } from "./report-sections";
 export default async function ReportesPage({
   searchParams,
 }: {
-  searchParams: Promise<ReportFilters>;
+  searchParams: Promise<ReportFilters & { section?: string }>;
 }) {
   if (!hasFullAccess(await getProfileRole())) {
     redirect("/inicio");
@@ -60,6 +60,11 @@ export default async function ReportesPage({
       </div>
 
       <form method="get" className="flex flex-col gap-3 rounded-lg border border-black/10 p-4 sm:flex-row sm:items-end">
+        {/* Sin esto, filtrar por fecha recarga la página con los 4 cards
+            cerrados de nuevo — report-sections.tsx mantiene este valor
+            sincronizado con la sección abierta, así "Filtrar" la vuelve a
+            abrir sola en vez de obligar a tocarla de nuevo. */}
+        <input id="section" type="hidden" name="section" defaultValue={params.section ?? ""} />
         <div className="flex flex-col gap-1">
           <label htmlFor="desde" className="text-xs font-semibold uppercase tracking-wide text-btm-black/60">
             Desde
@@ -87,7 +92,13 @@ export default async function ReportesPage({
         </div>
       </form>
 
-      <ReportSections porCliente={porCliente} porVendedor={porVendedor} porZona={porZona} porProducto={porProducto} />
+      <ReportSections
+        porCliente={porCliente}
+        porVendedor={porVendedor}
+        porZona={porZona}
+        porProducto={porProducto}
+        initialSection={params.section}
+      />
     </div>
   );
 }
