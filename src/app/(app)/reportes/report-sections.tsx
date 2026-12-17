@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { formatUsd } from "@/lib/format";
 import { ClienteIcon, VendedorIcon, ZonaIcon, ProductoIcon } from "@/components/report-icons";
 import { Bar3DChart } from "@/components/bar-chart-3d";
@@ -29,30 +30,96 @@ export function ReportSections({
   porZona,
   porProducto,
   initialSection,
+  desde,
+  hasta,
 }: {
   porCliente: AggregateRow[];
   porVendedor: AggregateRow[];
   porZona: AggregateRow[];
   porProducto: AggregateRow[];
   initialSection?: string;
+  desde?: string;
+  hasta?: string;
 }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState<SectionKey | null>(isSectionKey(initialSection) ? initialSection : null);
-
-  // El formulario de fecha de la página (server) tiene un input oculto
-  // "section" para que al filtrar no se pierda la sección que estaba
-  // abierta — se sincroniza acá en vez de levantar todo el form a este
-  // componente, que si no tendría que recibir desde/hasta/hasFilter también.
-  useEffect(() => {
-    const input = document.getElementById("section") as HTMLInputElement | null;
-    if (input) input.value = open ?? "";
-  }, [open]);
+  const [desdeValue, setDesdeValue] = useState(desde ?? "");
+  const [hastaValue, setHastaValue] = useState(hasta ?? "");
+  const hasFilter = Boolean(desdeValue || hastaValue);
 
   function toggle(key: SectionKey) {
     setOpen((prev) => (prev === key ? null : key));
   }
 
+  // El form nativo (method="get" + input oculto para la sección abierta) no
+  // terminaba de andar de forma confiable — se pasa al mismo patrón que ya
+  // usan los demás filtros de la app (VentasFilter, PanelSucursalSelect):
+  // arma la URL a mano y navega con el router, así la sección que estaba
+  // abierta viaja junto con desde/hasta sin depender de un <input hidden>.
+  function applyFilter(e: React.FormEvent) {
+    e.preventDefault();
+    const params = new URLSearchParams(searchParams);
+    if (desdeValue) params.set("desde", desdeValue);
+    else params.delete("desde");
+    if (hastaValue) params.set("hasta", hastaValue);
+    else params.delete("hasta");
+    if (open) params.set("section", open);
+    else params.delete("section");
+    router.push(`/reportes?${params.toString()}`);
+  }
+
+  function clearFilter() {
+    setDesdeValue("");
+    setHastaValue("");
+    const params = new URLSearchParams();
+    if (open) params.set("section", open);
+    router.push(`/reportes${params.toString() ? `?${params.toString()}` : ""}`);
+  }
+
   return (
     <div className="flex flex-col gap-6">
+      <form onSubmit={applyFilter} className="flex flex-col gap-3 rounded-lg border border-black/10 p-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="desde" className="text-xs font-semibold uppercase tracking-wide text-btm-black/60">
+            Desde
+          </label>
+          <input
+            id="desde"
+            type="date"
+            value={desdeValue}
+            onChange={(e) => setDesdeValue(e.target.value)}
+            className="rounded-md border border-black/15 px-3 py-2 text-sm"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="hasta" className="text-xs font-semibold uppercase tracking-wide text-btm-black/60">
+            Hasta
+          </label>
+          <input
+            id="hasta"
+            type="date"
+            value={hastaValue}
+            onChange={(e) => setHastaValue(e.target.value)}
+            className="rounded-md border border-black/15 px-3 py-2 text-sm"
+          />
+        </div>
+        <div className="flex gap-2">
+          <button type="submit" className="rounded-md bg-btm-navy px-5 py-2 text-sm font-semibold text-white hover:bg-btm-red">
+            Filtrar
+          </button>
+          {hasFilter && (
+            <button
+              type="button"
+              onClick={clearFilter}
+              className="rounded-md border border-black/15 px-4 py-2 text-sm font-semibold text-btm-black/70 hover:bg-black/5"
+            >
+              Limpiar
+            </button>
+          )}
+        </div>
+      </form>
+
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {SECTIONS.map((section) => {
           const isOpen = open === section.key;

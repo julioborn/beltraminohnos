@@ -25,7 +25,6 @@ export default async function ReportesPage({
   const params = await searchParams;
   const orders = await getOrdersForReports(params);
   const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]).toString();
-  const hasFilter = Boolean(params.desde || params.hasta);
 
   const total = totalFacturado(orders);
   const toneladas = totalToneladas(orders);
@@ -59,45 +58,14 @@ export default async function ReportesPage({
         </div>
       </div>
 
-      <form method="get" className="flex flex-col gap-3 rounded-lg border border-black/10 p-4 sm:flex-row sm:items-end">
-        {/* Sin esto, filtrar por fecha recarga la página con los 4 cards
-            cerrados de nuevo — report-sections.tsx mantiene este valor
-            sincronizado con la sección abierta, así "Filtrar" la vuelve a
-            abrir sola en vez de obligar a tocarla de nuevo. */}
-        <input id="section" type="hidden" name="section" defaultValue={params.section ?? ""} />
-        <div className="flex flex-col gap-1">
-          <label htmlFor="desde" className="text-xs font-semibold uppercase tracking-wide text-btm-black/60">
-            Desde
-          </label>
-          <input id="desde" type="date" name="desde" defaultValue={params.desde} className="rounded-md border border-black/15 px-3 py-2 text-sm" />
-        </div>
-        <div className="flex flex-col gap-1">
-          <label htmlFor="hasta" className="text-xs font-semibold uppercase tracking-wide text-btm-black/60">
-            Hasta
-          </label>
-          <input id="hasta" type="date" name="hasta" defaultValue={params.hasta} className="rounded-md border border-black/15 px-3 py-2 text-sm" />
-        </div>
-        <div className="flex gap-2">
-          <button type="submit" className="rounded-md bg-btm-navy px-5 py-2 text-sm font-semibold text-white hover:bg-btm-red">
-            Filtrar
-          </button>
-          {hasFilter && (
-            <Link
-              href="/reportes"
-              className="flex items-center justify-center rounded-md border border-black/15 px-4 py-2 text-sm font-semibold text-btm-black/70 hover:bg-black/5"
-            >
-              Limpiar
-            </Link>
-          )}
-        </div>
-      </form>
-
       <ReportSections
         porCliente={porCliente}
         porVendedor={porVendedor}
         porZona={porZona}
         porProducto={porProducto}
         initialSection={params.section}
+        desde={params.desde}
+        hasta={params.hasta}
       />
     </div>
   );
