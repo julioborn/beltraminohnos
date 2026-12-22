@@ -152,9 +152,7 @@ export default async function NotaDetallePage({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="flex flex-col gap-6 lg:col-span-2">
-          <OrderCoreEditor
+      <OrderCoreEditor
             action={updateCoreAction}
             products={masterData.products}
             zones={masterData.zones}
@@ -199,7 +197,7 @@ export default async function NotaDetallePage({
 
               {/* Desktop: table */}
               <div className="hidden overflow-x-auto rounded-lg border border-black/10 sm:block">
-                <table className="w-full min-w-[640px] text-sm">
+                <table className="w-full min-w-[720px] text-sm">
                   <thead className="bg-btm-navy text-left text-xs font-semibold uppercase tracking-wide text-white">
                     <tr>
                       <th className="px-4 py-2.5">Producto</th>
@@ -237,8 +235,10 @@ export default async function NotaDetallePage({
 
               <p className="btm-fig text-right font-display text-sm font-bold text-btm-navy">Total: ${total.toFixed(2)}</p>
             </Card>
-          </OrderCoreEditor>
+      </OrderCoreEditor>
 
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2">
           <Card title="Detalles de envío">
             <ShippingForm
               action={updateShippingAction}
