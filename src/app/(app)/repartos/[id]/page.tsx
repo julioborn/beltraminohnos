@@ -4,8 +4,12 @@ import { getRepartoDetail } from "@/lib/data/repartos";
 import { getMasterData } from "@/lib/data/master-data";
 import { deleteReparto, updateReparto } from "@/lib/actions/repartos";
 import { LogisticaBadge } from "@/components/estado-badge";
+import { ClickableRow } from "@/components/clickable-row";
+import { RowLink } from "@/components/row-link";
 import { PACKAGING_LABELS, type PackagingType } from "@/lib/packaging";
 import { formatFecha } from "@/lib/format";
+import { cardClassName } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { DeleteRepartoButton } from "./delete-reparto-button";
 import { RepartoEditor } from "./reparto-editor";
 
@@ -23,7 +27,7 @@ export default async function RepartoDetallePage({
   const updateAction = updateReparto.bind(null, reparto.id);
 
   return (
-    <div className="flex w-full flex-col gap-6 px-4 py-8 sm:px-6">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6">
       <div className="flex flex-col gap-4">
         <Link
           href="/repartos"
@@ -136,11 +140,11 @@ export default async function RepartoDetallePage({
             </thead>
             <tbody className="divide-y divide-black/5">
               {notes.map((order) => (
-                <tr key={order.id} className="cursor-pointer hover:bg-black/[.02]">
+                <ClickableRow key={order.id} href={`/pedidos/${order.id}`}>
                   <td className="px-4 py-2.5 font-semibold text-btm-navy">
-                    <Link href={`/pedidos/${order.id}`} className="hover:text-btm-red">
+                    <RowLink href={`/pedidos/${order.id}`} className="hover:text-btm-red">
                       {order.numero}
-                    </Link>
+                    </RowLink>
                   </td>
                   <td className="px-4 py-2.5">{order.cliente}</td>
                   <td className="px-4 py-2.5 text-btm-black/70">
@@ -154,7 +158,7 @@ export default async function RepartoDetallePage({
                   <td className="px-4 py-2.5">
                     <LogisticaBadge estado={order.estado_logistica} />
                   </td>
-                </tr>
+                </ClickableRow>
               ))}
               {notes.length === 0 && (
                 <tr>
@@ -179,8 +183,8 @@ export default async function RepartoDetallePage({
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 rounded-lg border border-black/10 p-4 sm:p-5">
-      <h2 className="font-display text-sm font-bold uppercase tracking-wide text-btm-navy">{title}</h2>
+    <section className={cn(cardClassName, "flex flex-col gap-3 p-4 sm:p-5")}>
+      <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-btm-navy">{title}</h2>
       {children}
     </section>
   );

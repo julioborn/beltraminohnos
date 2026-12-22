@@ -41,8 +41,8 @@ export function RepartoEditor({
 
   if (editing) {
     return (
-      <div className="flex flex-col gap-3 rounded-lg border border-black/10 p-4 sm:p-5">
-        <h2 className="font-display text-sm font-bold uppercase tracking-wide text-btm-navy">Editar reparto</h2>
+      <div className="btm-card flex flex-col gap-3 p-4 sm:p-5">
+        <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-btm-navy">Editar reparto</h2>
         <RepartoEditForm
           action={action}
           choferes={choferes}

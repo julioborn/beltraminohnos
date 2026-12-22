@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { getOrderNotesNearby, type NearbyFilters } from "@/lib/data/nearby";
 import { getMasterData } from "@/lib/data/master-data";
+import { cardClassName } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { DestinoSelect } from "../pedidos/nuevo/destino-select";
 import { NearbyResults } from "./nearby-results";
 
 export default async function CercanosPage({
   searchParams,
 }: {
-  searchParams: Promise<NearbyFilters>;
+  searchParams: Promise<NearbyFilters & { paraReparto?: string }>;
 }) {
   const params = await searchParams;
+  const paraReparto = params.paraReparto === "1";
 
   const [{ results, excludedCount, radioKm, mode, totalCount, page, totalPages }, masterData] = await Promise.all([
     getOrderNotesNearby(params),
@@ -55,7 +58,21 @@ export default async function CercanosPage({
         </div>
       </div>
 
-      <form key={qs} method="get" className="flex flex-col gap-4 rounded-lg border border-black/10 p-4">
+      {paraReparto && (
+        <div className="flex items-start gap-3 rounded-lg border border-btm-navy/20 bg-btm-navy/5 p-4">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-btm-navy font-display text-xs font-bold text-white">
+            !
+          </span>
+          <p className="text-sm text-btm-black/80">
+            <span className="font-semibold text-btm-navy">Armando un reparto:</span> tildá el casillero de cada nota
+            que quieras agrupar. Cuando elijas al menos una, abajo de la pantalla va a aparecer el botón{" "}
+            <span className="font-semibold">Crear reparto</span>.
+          </p>
+        </div>
+      )}
+
+      <form key={qs} method="get" className={cn(cardClassName, "flex flex-col gap-4 p-4")}>
+        {paraReparto && <input type="hidden" name="paraReparto" value="1" />}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <DestinoSelect defaultProvincia={params.provincia} defaultLocalidad={params.localidad} allowAll />
 
@@ -101,7 +118,7 @@ export default async function CercanosPage({
           </button>
           {hasAnyFilter && (
             <Link
-              href="/cercanos"
+              href={`/cercanos${paraReparto ? "?paraReparto=1" : ""}`}
               className="flex items-center justify-center rounded-md border border-black/15 px-4 py-2 text-sm font-semibold text-btm-black/70 hover:bg-black/5"
             >
               Limpiar
