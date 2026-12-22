@@ -90,66 +90,6 @@ export default async function NotaDetallePage({
             </div>
           </div>
         </div>
-
-        <div className="flex flex-col gap-3 lg:hidden">
-          {(marcarEntregadoAction || marcarFabricadoAction || bloqueadoPorProduccion) && (
-            <div className="flex flex-col gap-2">
-              <div className="flex flex-col gap-2 sm:flex-row">
-                {marcarFabricadoAction && (
-                  <form action={marcarFabricadoAction} className="flex-1">
-                    <button
-                      type="submit"
-                      className="w-full cursor-pointer rounded-full bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
-                    >
-                      Marcar todo como {PRODUCCION_LABELS.FABRICADO}
-                    </button>
-                  </form>
-                )}
-                {marcarEntregadoAction ? (
-                  <form action={marcarEntregadoAction} className="flex-1">
-                    <button
-                      type="submit"
-                      className="w-full cursor-pointer rounded-full bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
-                    >
-                      Marcar todo como {LOGISTICA_LABELS.ENTREGADO}
-                    </button>
-                  </form>
-                ) : (
-                  bloqueadoPorProduccion && (
-                    <button
-                      type="button"
-                      disabled
-                      title="Marcá primero como Fabricado"
-                      className="flex-1 cursor-not-allowed rounded-full bg-btm-black/10 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/40"
-                    >
-                      Marcar todo como {LOGISTICA_LABELS.ENTREGADO}
-                    </button>
-                  )
-                )}
-              </div>
-              {bloqueadoPorProduccion && (
-                <p className="text-xs text-btm-black/50">Marcá primero como Fabricado para poder entregar la nota.</p>
-              )}
-            </div>
-          )}
-          <div className="flex flex-col gap-2 border-t border-black/5 pt-3">
-            <div className="flex gap-2">
-              <a
-                href={`/pedidos/${order.id}/pdf`}
-                className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
-              >
-                PDF
-              </a>
-              <a
-                href={`/pedidos/${order.id}/excel`}
-                className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
-              >
-                Excel
-              </a>
-            </div>
-            <DeleteNoteButton numero={order.numero} deleteAction={deleteAction} />
-          </div>
-        </div>
       </div>
 
       <OrderCoreEditor
@@ -237,127 +177,132 @@ export default async function NotaDetallePage({
             </Card>
       </OrderCoreEditor>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <Card title="Detalles de envío">
-            <ShippingForm
-              action={updateShippingAction}
-              choferes={masterData.choferes}
-              choferId={order.chofer?.id ?? ""}
-              camiones={masterData.camiones}
-              camionIds={order.camiones?.map((c) => c.camion?.id).filter((id): id is string => Boolean(id)) ?? []}
-              fechaEntrega={order.fecha_entrega ?? ""}
-              fechaEnvio={order.fecha_envio ?? ""}
-              observaciones={order.observaciones ?? ""}
-            />
-          </Card>
-        </div>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <Card title="Detalles de envío">
+          <ShippingForm
+            action={updateShippingAction}
+            choferes={masterData.choferes}
+            choferId={order.chofer?.id ?? ""}
+            camiones={masterData.camiones}
+            camionIds={order.camiones?.map((c) => c.camion?.id).filter((id): id is string => Boolean(id)) ?? []}
+            fechaEntrega={order.fecha_entrega ?? ""}
+            fechaEnvio={order.fecha_envio ?? ""}
+            observaciones={order.observaciones ?? ""}
+          />
+        </Card>
 
-        <div className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
-          <div className="hidden lg:block">
-            <Card title="Acciones">
-              <div className="flex flex-col gap-3">
-                {marcarFabricadoAction && (
-                  <form action={marcarFabricadoAction}>
-                    <button
-                      type="submit"
-                      className="w-full cursor-pointer rounded-full bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
-                    >
-                      Marcar todo como {PRODUCCION_LABELS.FABRICADO}
-                    </button>
-                  </form>
-                )}
-                {marcarEntregadoAction ? (
-                  <form action={marcarEntregadoAction}>
-                    <button
-                      type="submit"
-                      className="w-full cursor-pointer rounded-full bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
-                    >
-                      Marcar todo como {LOGISTICA_LABELS.ENTREGADO}
-                    </button>
-                  </form>
-                ) : (
-                  bloqueadoPorProduccion && (
-                    <div className="flex flex-col gap-1.5">
-                      <button
-                        type="button"
-                        disabled
-                        title="Marcá primero como Fabricado"
-                        className="w-full cursor-not-allowed rounded-full bg-btm-black/10 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/40"
-                      >
-                        Marcar todo como {LOGISTICA_LABELS.ENTREGADO}
-                      </button>
-                      <p className="text-xs text-btm-black/50">Marcá primero como Fabricado para poder entregar la nota.</p>
-                    </div>
-                  )
-                )}
-                <div className="flex flex-col gap-2 border-t border-black/5 pt-3">
-                  <div className="flex gap-2">
-                    <a
-                      href={`/pedidos/${order.id}/pdf`}
-                      className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
-                    >
-                      PDF
-                    </a>
-                    <a
-                      href={`/pedidos/${order.id}/excel`}
-                      className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
-                    >
-                      Excel
-                    </a>
-                  </div>
-                  <DeleteNoteButton numero={order.numero} deleteAction={deleteAction} />
-                </div>
-              </div>
-            </Card>
-          </div>
-
-          <Card title="Historial">
-            {history && history.length > 0 ? (
-              <details className="group">
-                <summary
-                  role="button"
-                  className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-full border border-btm-navy/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy transition-colors hover:bg-btm-navy/5 [&::-webkit-details-marker]:hidden"
+        <Card title="Acciones">
+          <div className="flex flex-col gap-3">
+            {marcarFabricadoAction && (
+              <form action={marcarFabricadoAction}>
+                <button
+                  type="submit"
+                  className="w-full cursor-pointer rounded-full bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
                 >
-                  <svg
-                    className="h-3.5 w-3.5 transition-transform group-open:rotate-90"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden
-                  >
-                    <path d="M6 4l6 6-6 6V4z" />
-                  </svg>
-                  Ver cambios
-                  <span className="rounded-full bg-btm-navy px-2 py-0.5 text-[10px] font-bold text-white">{history.length}</span>
-                </summary>
-                <ol className="mt-3 flex flex-col gap-3 border-l-2 border-black/10 pl-4">
-                  {history.map((h) => (
-                    <li key={h.id} className="flex flex-col gap-1 text-sm">
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-btm-black/40">
-                        {h.order_item_id
-                          ? `${itemNameById.get(h.order_item_id) ?? "Producto"} · ${h.campo === "PRODUCCION" ? "Producción" : "Entrega"}`
-                          : h.campo === "PRODUCCION"
-                            ? "Producción (nota completa)"
-                            : "Entrega (nota completa)"}
-                      </span>
-                      {h.campo === "PRODUCCION" ? (
-                        <ProduccionBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "FABRICADO"} />
-                      ) : (
-                        <LogisticaBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "ENTREGADO"} />
-                      )}
-                      <span className="text-xs text-btm-black/50">
-                        {new Date(h.changed_at).toLocaleString("es-AR")}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </details>
-            ) : (
-              <p className="text-sm text-btm-black/50">Sin cambios registrados.</p>
+                  Marcar todo como {PRODUCCION_LABELS.FABRICADO}
+                </button>
+              </form>
             )}
-          </Card>
-        </div>
+            {marcarEntregadoAction ? (
+              <form action={marcarEntregadoAction}>
+                <button
+                  type="submit"
+                  className="w-full cursor-pointer rounded-full bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
+                >
+                  Marcar todo como {LOGISTICA_LABELS.ENTREGADO}
+                </button>
+              </form>
+            ) : (
+              bloqueadoPorProduccion && (
+                <div className="flex flex-col gap-1.5">
+                  <button
+                    type="button"
+                    disabled
+                    title="Marcá primero como Fabricado"
+                    className="w-full cursor-not-allowed rounded-full bg-btm-black/10 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/40"
+                  >
+                    Marcar todo como {LOGISTICA_LABELS.ENTREGADO}
+                  </button>
+                  <p className="text-xs text-btm-black/50">Marcá primero como Fabricado para poder entregar la nota.</p>
+                </div>
+              )
+            )}
+            <div className="flex flex-col gap-2 border-t border-black/5 pt-3">
+              <div className="flex gap-2">
+                <a
+                  href={`/pedidos/${order.id}/pdf`}
+                  className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+                >
+                  PDF
+                </a>
+                <a
+                  href={`/pedidos/${order.id}/excel`}
+                  className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+                >
+                  Excel
+                </a>
+              </div>
+              <DeleteNoteButton numero={order.numero} deleteAction={deleteAction} />
+            </div>
+          </div>
+        </Card>
       </div>
+
+      <Card title="Historial">
+        {history && history.length > 0 ? (
+          <details className="group">
+            <summary
+              role="button"
+              className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-full border border-btm-navy/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy transition-colors hover:bg-btm-navy/5 [&::-webkit-details-marker]:hidden"
+            >
+              <svg
+                className="h-3.5 w-3.5 transition-transform group-open:rotate-90"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden
+              >
+                <path d="M6 4l6 6-6 6V4z" />
+              </svg>
+              Ver cambios
+              <span className="rounded-full bg-btm-navy px-2 py-0.5 text-[10px] font-bold text-white">{history.length}</span>
+            </summary>
+            <ol className="mt-4 flex gap-6 overflow-x-auto pb-2">
+              {history.map((h, i) => (
+                <li
+                  key={h.id}
+                  className={`relative flex w-44 shrink-0 flex-col gap-1.5 border-t-2 pt-3 ${
+                    i === history.length - 1 ? "border-btm-navy" : "border-black/10"
+                  }`}
+                >
+                  <span
+                    className={`absolute -top-[5px] left-0 h-2 w-2 rounded-full ${
+                      i === history.length - 1 ? "bg-btm-navy" : "bg-black/20"
+                    }`}
+                    aria-hidden
+                  />
+                  <span className="text-xs text-btm-black/50">
+                    {new Date(h.changed_at).toLocaleString("es-AR")}
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-btm-black/40">
+                    {h.order_item_id
+                      ? `${itemNameById.get(h.order_item_id) ?? "Producto"} · ${h.campo === "PRODUCCION" ? "Producción" : "Entrega"}`
+                      : h.campo === "PRODUCCION"
+                        ? "Producción (nota completa)"
+                        : "Entrega (nota completa)"}
+                  </span>
+                  {h.campo === "PRODUCCION" ? (
+                    <ProduccionBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "FABRICADO"} />
+                  ) : (
+                    <LogisticaBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "ENTREGADO"} />
+                  )}
+                </li>
+              ))}
+            </ol>
+          </details>
+        ) : (
+          <p className="text-sm text-btm-black/50">Sin cambios registrados.</p>
+        )}
+      </Card>
     </div>
   );
 }
