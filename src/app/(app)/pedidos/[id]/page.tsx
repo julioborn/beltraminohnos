@@ -15,7 +15,9 @@ import { formatFecha } from "@/lib/format";
 import { ShippingForm } from "./shipping-form";
 import { OrderCoreEditor } from "./order-core-editor";
 import { DeleteNoteButton } from "./delete-note-button";
-import { ItemStatusCell } from "./item-status-cell";
+import { ProduccionCell, EntregaCell } from "./item-status-cell";
+import { cardClassName } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export default async function NotaDetallePage({
   params,
@@ -67,10 +69,25 @@ export default async function NotaDetallePage({
             <h1 className="font-display text-2xl font-extrabold uppercase tracking-tight text-btm-navy sm:text-3xl">
               {order.cliente}
             </h1>
+            <p className="mt-1 text-sm text-btm-black/60">
+              {[
+                order.zona?.name,
+                [order.localidad, order.provincia].filter(Boolean).join(", ") || null,
+                order.vendedor?.name ? `Vend. ${order.vendedor.name}` : null,
+              ]
+                .filter(Boolean)
+                .join(" · ") || "Sin datos de zona/vendedor"}
+            </p>
           </div>
-          <div className="flex flex-col items-end gap-1.5">
-            <LogisticaBadge estado={order.estado_logistica} />
-            <ProduccionBadge estado={order.estado_produccion} />
+          <div className="flex items-start gap-4">
+            <div className="flex flex-col items-end gap-1">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-btm-black/40">Producción</span>
+              <ProduccionBadge estado={order.estado_produccion} />
+            </div>
+            <div className="flex flex-col items-end gap-1">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-btm-black/40">Entrega</span>
+              <LogisticaBadge estado={order.estado_logistica} />
+            </div>
           </div>
         </div>
 
@@ -115,21 +132,23 @@ export default async function NotaDetallePage({
               )}
             </div>
           )}
-          <div className="flex gap-2">
-            <a
-              href={`/pedidos/${order.id}/pdf`}
-              className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
-            >
-              PDF
-            </a>
-            <a
-              href={`/pedidos/${order.id}/excel`}
-              className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
-            >
-              Excel
-            </a>
+          <div className="flex flex-col gap-2 border-t border-black/5 pt-3">
+            <div className="flex gap-2">
+              <a
+                href={`/pedidos/${order.id}/pdf`}
+                className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+              >
+                PDF
+              </a>
+              <a
+                href={`/pedidos/${order.id}/excel`}
+                className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+              >
+                Excel
+              </a>
+            </div>
+            <DeleteNoteButton numero={order.numero} deleteAction={deleteAction} />
           </div>
-          <DeleteNoteButton numero={order.numero} deleteAction={deleteAction} />
         </div>
       </div>
 
@@ -156,20 +175,11 @@ export default async function NotaDetallePage({
               })),
             }}
           >
-            <Card title="Datos del pedido">
-              <div className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
-                <Field label="Zona" value={order.zona?.name ?? "—"} />
-                <Field label="Provincia" value={order.provincia ?? "—"} />
-                <Field label="Localidad" value={order.localidad ?? "—"} />
-                <Field label="Vendedor" value={order.vendedor?.name ?? "—"} />
-              </div>
-            </Card>
-
             <Card title="Productos">
               {/* Mobile: stacked cards, no horizontal scroll needed */}
-              <div className="flex flex-col gap-2 sm:hidden">
+              <div className="flex flex-col gap-3 sm:hidden">
                 {order.items.map((item) => (
-                  <div key={item.id} className="flex flex-col gap-2 rounded-lg border border-black/10 p-3">
+                  <div key={item.id} className="flex flex-col gap-3 rounded-lg border border-black/10 p-3">
                     <div className="flex items-start justify-between gap-2">
                       <p className="text-sm font-medium">{item.product?.name}</p>
                       <p className="btm-fig shrink-0 font-semibold text-btm-navy">
@@ -179,14 +189,17 @@ export default async function NotaDetallePage({
                     <p className="btm-fig text-xs text-btm-black/60">
                       {PACKAGING_LABELS[item.tipo_envase as PackagingType]} · {item.cantidad} x ${item.precio_unitario.toFixed(3)}
                     </p>
-                    <ItemStatusCell orderId={order.id} item={item} />
+                    <div className="grid grid-cols-2 gap-3 border-t border-black/5 pt-3">
+                      <ProduccionCell orderId={order.id} item={item} />
+                      <EntregaCell orderId={order.id} item={item} />
+                    </div>
                   </div>
                 ))}
               </div>
 
               {/* Desktop: table */}
               <div className="hidden overflow-x-auto rounded-lg border border-black/10 sm:block">
-                <table className="w-full min-w-[500px] text-sm">
+                <table className="w-full min-w-[640px] text-sm">
                   <thead className="bg-btm-navy text-left text-xs font-semibold uppercase tracking-wide text-white">
                     <tr>
                       <th className="px-4 py-2.5">Producto</th>
@@ -194,7 +207,8 @@ export default async function NotaDetallePage({
                       <th className="px-4 py-2.5">Cantidad</th>
                       <th className="px-4 py-2.5">Precio</th>
                       <th className="px-4 py-2.5">Subtotal</th>
-                      <th className="px-4 py-2.5">Estado</th>
+                      <th className="px-4 py-2.5">Producción</th>
+                      <th className="px-4 py-2.5">Entrega</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-black/5">
@@ -210,7 +224,10 @@ export default async function NotaDetallePage({
                           ${(item.cantidad * item.precio_unitario).toFixed(2)}
                         </td>
                         <td className="px-4 py-2.5">
-                          <ItemStatusCell orderId={order.id} item={item} />
+                          <ProduccionCell orderId={order.id} item={item} />
+                        </td>
+                        <td className="px-4 py-2.5">
+                          <EntregaCell orderId={order.id} item={item} />
                         </td>
                       </tr>
                     ))}
@@ -274,50 +291,70 @@ export default async function NotaDetallePage({
                     </div>
                   )
                 )}
-                <div className="flex gap-2">
-                  <a
-                    href={`/pedidos/${order.id}/pdf`}
-                    className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
-                  >
-                    PDF
-                  </a>
-                  <a
-                    href={`/pedidos/${order.id}/excel`}
-                    className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
-                  >
-                    Excel
-                  </a>
+                <div className="flex flex-col gap-2 border-t border-black/5 pt-3">
+                  <div className="flex gap-2">
+                    <a
+                      href={`/pedidos/${order.id}/pdf`}
+                      className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+                    >
+                      PDF
+                    </a>
+                    <a
+                      href={`/pedidos/${order.id}/excel`}
+                      className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+                    >
+                      Excel
+                    </a>
+                  </div>
+                  <DeleteNoteButton numero={order.numero} deleteAction={deleteAction} />
                 </div>
-                <DeleteNoteButton numero={order.numero} deleteAction={deleteAction} />
               </div>
             </Card>
           </div>
 
           <Card title="Historial">
-            <ol className="flex flex-col gap-3 border-l-2 border-black/10 pl-4">
-              {(history ?? []).map((h) => (
-                <li key={h.id} className="flex flex-col gap-1 text-sm">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-btm-black/40">
-                    {h.order_item_id
-                      ? `${itemNameById.get(h.order_item_id) ?? "Producto"} · ${h.campo === "PRODUCCION" ? "Producción" : "Entrega"}`
-                      : h.campo === "PRODUCCION"
-                        ? "Producción (nota completa)"
-                        : "Entrega (nota completa)"}
-                  </span>
-                  {h.campo === "PRODUCCION" ? (
-                    <ProduccionBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "FABRICADO"} />
-                  ) : (
-                    <LogisticaBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "ENTREGADO"} />
-                  )}
-                  <span className="text-xs text-btm-black/50">
-                    {new Date(h.changed_at).toLocaleString("es-AR")}
-                  </span>
-                </li>
-              ))}
-              {(!history || history.length === 0) && (
-                <li className="text-sm text-btm-black/50">Sin cambios registrados.</li>
-              )}
-            </ol>
+            {history && history.length > 0 ? (
+              <details className="group">
+                <summary
+                  role="button"
+                  className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-full border border-btm-navy/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy transition-colors hover:bg-btm-navy/5 [&::-webkit-details-marker]:hidden"
+                >
+                  <svg
+                    className="h-3.5 w-3.5 transition-transform group-open:rotate-90"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d="M6 4l6 6-6 6V4z" />
+                  </svg>
+                  Ver cambios
+                  <span className="rounded-full bg-btm-navy px-2 py-0.5 text-[10px] font-bold text-white">{history.length}</span>
+                </summary>
+                <ol className="mt-3 flex flex-col gap-3 border-l-2 border-black/10 pl-4">
+                  {history.map((h) => (
+                    <li key={h.id} className="flex flex-col gap-1 text-sm">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-btm-black/40">
+                        {h.order_item_id
+                          ? `${itemNameById.get(h.order_item_id) ?? "Producto"} · ${h.campo === "PRODUCCION" ? "Producción" : "Entrega"}`
+                          : h.campo === "PRODUCCION"
+                            ? "Producción (nota completa)"
+                            : "Entrega (nota completa)"}
+                      </span>
+                      {h.campo === "PRODUCCION" ? (
+                        <ProduccionBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "FABRICADO"} />
+                      ) : (
+                        <LogisticaBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "ENTREGADO"} />
+                      )}
+                      <span className="text-xs text-btm-black/50">
+                        {new Date(h.changed_at).toLocaleString("es-AR")}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            ) : (
+              <p className="text-sm text-btm-black/50">Sin cambios registrados.</p>
+            )}
           </Card>
         </div>
       </div>
@@ -327,18 +364,9 @@ export default async function NotaDetallePage({
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 rounded-lg border border-black/10 p-4 sm:p-5">
+    <section className={cn(cardClassName, "flex flex-col gap-3 p-4 sm:p-5")}>
       <h2 className="font-display text-sm font-bold uppercase tracking-wide text-btm-navy">{title}</h2>
       {children}
     </section>
-  );
-}
-
-function Field({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="text-[11px] font-semibold uppercase tracking-wide text-btm-black/50">{label}</p>
-      <p className="text-sm">{value}</p>
-    </div>
   );
 }
