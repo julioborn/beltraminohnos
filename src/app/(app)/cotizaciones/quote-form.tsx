@@ -331,7 +331,7 @@ export function QuoteForm({
           <button
             type="button"
             onClick={() => setItems((prev) => [...prev, emptyItem()])}
-            className="rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+            className="rounded-lg border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
           >
             + Agregar producto
           </button>
@@ -479,7 +479,7 @@ export function QuoteForm({
       <button
         type="submit"
         disabled={generating}
-        className="self-start rounded-full bg-btm-navy px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red disabled:opacity-60"
+        className="self-start rounded-lg bg-btm-navy px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red disabled:opacity-60"
       >
         {generating ? "Generando..." : "Generar PDF"}
       </button>

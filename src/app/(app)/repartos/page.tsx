@@ -20,7 +20,7 @@ export default async function RepartosPage() {
         <div className="flex flex-col items-end gap-1">
           <Link
             href="/cercanos?paraReparto=1"
-            className="rounded-full bg-btm-navy px-6 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red"
+            className="rounded-lg bg-btm-navy px-6 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red"
           >
             + Armar reparto
           </Link>

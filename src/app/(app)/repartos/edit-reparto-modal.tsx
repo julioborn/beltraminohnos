@@ -56,7 +56,7 @@ export function EditRepartoModal({
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/60 hover:bg-black/5"
+            className="shrink-0 cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/60 hover:bg-black/5"
           >
             Cerrar
           </button>

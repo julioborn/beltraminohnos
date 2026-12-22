@@ -143,7 +143,7 @@ export function CargarPagoForm({ sucursales }: { sucursales: Option[] }) {
           <button
             type="submit"
             disabled={pending}
-            className="self-start rounded-full bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+            className="self-start rounded-lg bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? "Guardando..." : "Cargar pago"}
           </button>

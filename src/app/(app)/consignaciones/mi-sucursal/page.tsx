@@ -98,7 +98,7 @@ export default async function MiSucursalPage({
           <Link
             key={t.key}
             href={tabHref(t.key)}
-            className={`rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors ${
+            className={`rounded-lg border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors ${
               tab === t.key ? "border-btm-navy bg-btm-navy text-white" : "border-btm-navy text-btm-navy hover:bg-btm-navy/10"
             }`}
           >

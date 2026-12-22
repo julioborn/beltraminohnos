@@ -31,7 +31,7 @@ export function ObservacionesEditor({ turnoId, observaciones }: { turnoId: strin
           <button
             type="button"
             onClick={abrirEdicion}
-            className="self-start rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+            className="self-start rounded-lg border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
           >
             + Agregar observaciones
           </button>
@@ -45,7 +45,7 @@ export function ObservacionesEditor({ turnoId, observaciones }: { turnoId: strin
           <button
             type="button"
             onClick={abrirEdicion}
-            className="rounded-full border border-btm-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+            className="rounded-lg border border-btm-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
           >
             Editar
           </button>
@@ -53,7 +53,7 @@ export function ObservacionesEditor({ turnoId, observaciones }: { turnoId: strin
             <input type="hidden" name="turno_id" value={turnoId} />
             <button
               type="submit"
-              className="rounded-full border border-btm-red px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red hover:text-white"
+              className="rounded-lg border border-btm-red px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red hover:text-white"
             >
               Quitar
             </button>
@@ -78,14 +78,14 @@ export function ObservacionesEditor({ turnoId, observaciones }: { turnoId: strin
         <button
           type="button"
           onClick={() => setEditando(false)}
-          className="rounded-full border border-black/15 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+          className="rounded-lg border border-black/15 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-btm-navy px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-lg bg-btm-navy px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Guardando..." : "Guardar observaciones"}
         </button>

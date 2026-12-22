@@ -175,7 +175,7 @@ export function OrderCoreForm({
           <button
             type="button"
             onClick={() => setItems((prev) => [...prev, { key: crypto.randomUUID(), productId: "", tipoEnvase: "BOLSA", cantidad: "" }])}
-            className="rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+            className="rounded-lg border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
           >
             + Agregar producto
           </button>
@@ -289,7 +289,7 @@ export function OrderCoreForm({
         <button
           type="submit"
           disabled={pending || hayProductoSinPrecio}
-          className="cursor-pointer rounded-full bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+          className="cursor-pointer rounded-lg bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Guardando..." : "Guardar cambios"}
         </button>
@@ -297,7 +297,7 @@ export function OrderCoreForm({
           type="button"
           onClick={onCancel}
           disabled={pending}
-          className="cursor-pointer rounded-full border border-black/15 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+          className="cursor-pointer rounded-lg border border-black/15 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
         >
           Cancelar
         </button>

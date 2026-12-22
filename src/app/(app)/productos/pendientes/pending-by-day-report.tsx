@@ -130,13 +130,13 @@ export function PendingByDayReport({
           <div className="flex flex-wrap gap-2 sm:ml-auto">
             <a
               href={`/productos/pendientes/export/pdf?start=${range.start}&end=${range.end}&mode=${mode}`}
-              className="rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+              className="rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
             >
               Exportar PDF
             </a>
             <a
               href={`/productos/pendientes/export/excel?start=${range.start}&end=${range.end}&mode=${mode}`}
-              className="rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+              className="rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
             >
               Exportar Excel
             </a>
@@ -159,7 +159,7 @@ export function PendingByDayReport({
             <button
               type="button"
               onClick={() => setShowDays((v) => !v)}
-              className="shrink-0 cursor-pointer rounded-full border border-btm-navy px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+              className="shrink-0 cursor-pointer rounded-lg border border-btm-navy px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
             >
               {showDays ? "Ocultar días" : "Ver por día"}
             </button>
@@ -244,7 +244,7 @@ export function PendingByDayReport({
                                 onClick={() =>
                                   setView({ type: "product", productId: row.productId, productName: row.productName, day: selection?.day ?? null })
                                 }
-                                className="shrink-0 cursor-pointer self-start rounded-full border border-btm-navy px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white sm:self-auto"
+                                className="shrink-0 cursor-pointer self-start rounded-lg border border-btm-navy px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white sm:self-auto"
                               >
                                 Ver notas
                               </button>
@@ -400,7 +400,7 @@ function ModeButton({ label, active, onClick }: { label: string; active: boolean
     <button
       type="button"
       onClick={onClick}
-      className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors ${
+      className={`cursor-pointer rounded-lg border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors ${
         active ? "border-btm-navy bg-btm-navy text-white" : "border-btm-navy text-btm-navy hover:bg-btm-navy/10"
       }`}
     >

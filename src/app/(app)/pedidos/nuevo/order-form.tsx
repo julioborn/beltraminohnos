@@ -305,7 +305,7 @@ export function OrderForm({
           <button
             type="button"
             onClick={() => setBuscarPorFlota((v) => !v)}
-            className={`w-full shrink-0 cursor-pointer rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-wide transition-colors sm:w-auto ${
+            className={`w-full shrink-0 cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold uppercase tracking-wide transition-colors sm:w-auto ${
               buscarPorFlota
                 ? "border-btm-navy bg-btm-navy text-white"
                 : "border-btm-navy text-btm-navy hover:bg-btm-navy/10"
@@ -361,7 +361,7 @@ export function OrderForm({
                 type="button"
                 onClick={handleAsignarChofer}
                 disabled={!nuevoChoferParaCamion || asignandoChofer}
-                className="cursor-pointer rounded-full bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+                className="cursor-pointer rounded-lg bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {asignandoChofer ? "Asignando..." : "Asignar chofer"}
               </button>
@@ -418,7 +418,7 @@ export function OrderForm({
           <button
             type="button"
             onClick={() => setItems((prev) => [...prev, emptyItem()])}
-            className="rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+            className="rounded-lg border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
           >
             + Agregar producto
           </button>
@@ -533,7 +533,7 @@ export function OrderForm({
       <button
         type="submit"
         disabled={pending || fechaEntregaTemprana || hayProductoSinPrecio}
-        className="self-start rounded-full bg-btm-navy px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+        className="self-start rounded-lg bg-btm-navy px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Guardando..." : "Guardar nota"}
       </button>

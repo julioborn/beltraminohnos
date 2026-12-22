@@ -148,7 +148,7 @@ export function TurnoForm({ operadores }: { operadores: Operador[] }) {
         <button
           type="button"
           onClick={() => setEmpleados((prev) => [...prev, emptyEmpleado()])}
-          className="self-start rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+          className="self-start rounded-lg border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
         >
           + Agregar empleado
         </button>
@@ -164,7 +164,7 @@ export function TurnoForm({ operadores }: { operadores: Operador[] }) {
       <button
         type="submit"
         disabled={pending || !operadorId}
-        className="self-start rounded-full bg-btm-navy px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+        className="self-start rounded-lg bg-btm-navy px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Creando..." : "Crear turno y cargar productos"}
       </button>

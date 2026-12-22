@@ -177,7 +177,7 @@ export function RepartoEditForm({
         <button
           type="submit"
           disabled={pending}
-          className="cursor-pointer rounded-full bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
+          className="cursor-pointer rounded-lg bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
         >
           {pending ? "Guardando..." : "Guardar cambios"}
         </button>
@@ -185,7 +185,7 @@ export function RepartoEditForm({
           type="button"
           onClick={onCancel}
           disabled={pending}
-          className="cursor-pointer rounded-full border border-black/15 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+          className="cursor-pointer rounded-lg border border-black/15 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
         >
           Cancelar
         </button>

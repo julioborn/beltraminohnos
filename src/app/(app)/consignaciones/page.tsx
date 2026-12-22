@@ -102,7 +102,7 @@ function Header() {
       </div>
       <Link
         href="/consignaciones/panel"
-        className="rounded-full bg-btm-navy px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
+        className="rounded-lg bg-btm-navy px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
       >
         Consignaciones
       </Link>

@@ -57,19 +57,19 @@ export default async function PedidosPage({
         <div className="flex flex-wrap gap-2">
           <a
             href={`/pedidos/export/pdf${qs ? `?${qs}` : ""}`}
-            className="rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+            className="rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
           >
             Exportar PDF
           </a>
           <a
             href={`/pedidos/export/excel${qs ? `?${qs}` : ""}`}
-            className="rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+            className="rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
           >
             Exportar Excel
           </a>
           <Link
             href="/pedidos/nuevo"
-            className="rounded-full bg-btm-navy px-6 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red"
+            className="rounded-lg bg-btm-navy px-6 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-btm-red"
           >
             + Nueva nota
           </Link>
@@ -112,7 +112,7 @@ export default async function PedidosPage({
         <details className="group border-t border-black/5 pt-3" open={hasAdvancedFilter}>
           <summary
             role="button"
-            className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-full border border-btm-navy/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy transition-colors hover:bg-btm-navy/5 [&::-webkit-details-marker]:hidden"
+            className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-lg border border-btm-navy/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy transition-colors hover:bg-btm-navy/5 [&::-webkit-details-marker]:hidden"
           >
             <svg
               className="h-3.5 w-3.5 transition-transform group-open:rotate-90"

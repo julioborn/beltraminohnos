@@ -152,14 +152,14 @@ export function PersonTable({
                       type="button"
                       onClick={() => saveEdit(person)}
                       disabled={savingId === person.id}
-                      className="cursor-pointer rounded-full bg-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
+                      className="cursor-pointer rounded-lg bg-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
                     >
                       {savingId === person.id ? "Guardando..." : "Guardar"}
                     </button>
                     <button
                       type="button"
                       onClick={() => cancelEdit(person)}
-                      className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                      className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                     >
                       Cancelar
                     </button>
@@ -176,14 +176,14 @@ export function PersonTable({
                       type="button"
                       onClick={() => handleDelete(person)}
                       disabled={deletingId === person.id}
-                      className="cursor-pointer rounded-full bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
+                      className="cursor-pointer rounded-lg bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
                     >
                       {deletingId === person.id ? "Eliminando..." : "Sí, eliminar"}
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(null)}
-                      className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                      className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                     >
                       Cancelar
                     </button>
@@ -196,7 +196,7 @@ export function PersonTable({
                     <button
                       type="button"
                       onClick={() => handleToggleActive(person.id, !person.active)}
-                      className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
+                      className={`cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
                         person.active
                           ? "bg-btm-fabricado-bg text-green-900 hover:bg-green-200"
                           : "bg-black/10 text-btm-black/60 hover:bg-black/15"
@@ -207,14 +207,14 @@ export function PersonTable({
                     <button
                       type="button"
                       onClick={() => startEdit(person)}
-                      className="flex cursor-pointer items-center gap-1 rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:border-btm-navy hover:text-btm-navy"
+                      className="flex cursor-pointer items-center gap-1 rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:border-btm-navy hover:text-btm-navy"
                     >
                       <PencilIcon /> Editar
                     </button>
                     <button
                       type="button"
                       onClick={() => askDelete(person.id)}
-                      className="flex cursor-pointer items-center gap-1 rounded-full border border-btm-red/30 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red/10"
+                      className="flex cursor-pointer items-center gap-1 rounded-lg border border-btm-red/30 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red/10"
                     >
                       <TrashIcon /> Eliminar
                     </button>
@@ -265,7 +265,7 @@ export function PersonTable({
                     <button
                       type="button"
                       onClick={() => handleToggleActive(person.id, !person.active)}
-                      className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
+                      className={`cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
                         person.active
                           ? "bg-btm-fabricado-bg text-green-900 hover:bg-green-200"
                           : "bg-black/10 text-btm-black/60 hover:bg-black/15"
@@ -281,14 +281,14 @@ export function PersonTable({
                           type="button"
                           onClick={() => saveEdit(person)}
                           disabled={savingId === person.id}
-                          className="cursor-pointer rounded-full bg-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
+                          className="cursor-pointer rounded-lg bg-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
                         >
                           {savingId === person.id ? "..." : "Guardar"}
                         </button>
                         <button
                           type="button"
                           onClick={() => cancelEdit(person)}
-                          className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                          className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                         >
                           Cancelar
                         </button>
@@ -300,14 +300,14 @@ export function PersonTable({
                             type="button"
                             onClick={() => handleDelete(person)}
                             disabled={deletingId === person.id}
-                            className="cursor-pointer rounded-full bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
+                            className="cursor-pointer rounded-lg bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
                           >
                             {deletingId === person.id ? "..." : "Sí"}
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                            className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                           >
                             No
                           </button>

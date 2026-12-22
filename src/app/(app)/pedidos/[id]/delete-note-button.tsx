@@ -44,7 +44,7 @@ export function DeleteNoteButton({
             type="button"
             onClick={handleDelete}
             disabled={pending}
-            className="cursor-pointer rounded-full bg-btm-red px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer rounded-lg bg-btm-red px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? "Eliminando..." : "Sí, eliminar"}
           </button>
@@ -52,7 +52,7 @@ export function DeleteNoteButton({
             type="button"
             onClick={() => setConfirming(false)}
             disabled={pending}
-            className="cursor-pointer rounded-full border border-black/15 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+            className="cursor-pointer rounded-lg border border-black/15 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
           >
             Cancelar
           </button>
@@ -65,7 +65,7 @@ export function DeleteNoteButton({
     <button
       type="button"
       onClick={() => setConfirming(true)}
-      className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-btm-red/40 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red/10"
+      className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-btm-red/40 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red/10"
     >
       <TrashIcon /> Eliminar nota
     </button>

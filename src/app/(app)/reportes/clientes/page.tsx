@@ -101,7 +101,7 @@ export default async function ClienteReportPage({
         </div>
         <a
           href={`/reportes/clientes/export/excel?${exportParams.toString()}`}
-          className="rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+          className="rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
         >
           Exportar Excel
         </a>

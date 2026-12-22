@@ -154,7 +154,7 @@ export function CargarMovimientoAdminForm({ sucursales, products }: { sucursales
               <button
                 type="button"
                 onClick={() => setItems((prev) => [...prev, emptyItem()])}
-                className="rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+                className="rounded-lg border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
               >
                 + Agregar producto
               </button>
@@ -230,7 +230,7 @@ export function CargarMovimientoAdminForm({ sucursales, products }: { sucursales
           <button
             type="submit"
             disabled={pending || itemsPayload.length === 0}
-            className="self-start rounded-full bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+            className="self-start rounded-lg bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? "Guardando..." : "Cargar movimiento"}
           </button>

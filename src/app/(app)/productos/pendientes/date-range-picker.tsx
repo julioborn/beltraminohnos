@@ -84,7 +84,7 @@ export function DateRangePicker({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="flex cursor-pointer items-center gap-2 rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+          className="flex cursor-pointer items-center gap-2 rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
         >
           <CalendarIcon />
           {label}

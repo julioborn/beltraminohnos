@@ -116,7 +116,7 @@ export function ShippingForm({
           <button
             type="button"
             onClick={() => setBuscarPorFlota((v) => !v)}
-            className={`w-full shrink-0 cursor-pointer rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-wide transition-colors ${
+            className={`w-full shrink-0 cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold uppercase tracking-wide transition-colors ${
               buscarPorFlota
                 ? "border-btm-navy bg-btm-navy text-white"
                 : "border-btm-navy text-btm-navy hover:bg-btm-navy/10"
@@ -165,7 +165,7 @@ export function ShippingForm({
                 type="button"
                 onClick={handleAsignarChofer}
                 disabled={!nuevoChoferParaCamion || asignandoChofer}
-                className="cursor-pointer rounded-full bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+                className="cursor-pointer rounded-lg bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {asignandoChofer ? "Asignando..." : "Asignar chofer"}
               </button>
@@ -249,7 +249,7 @@ export function ShippingForm({
       </div>
       <button
         type="submit"
-        className="w-full cursor-pointer rounded-full border border-btm-navy px-5 py-2 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white sm:col-span-2 sm:w-auto sm:self-start"
+        className="w-full cursor-pointer rounded-lg border border-btm-navy px-5 py-2 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white sm:col-span-2 sm:w-auto sm:self-start"
       >
         Guardar cambios
       </button>

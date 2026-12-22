@@ -11,7 +11,7 @@ export function EliminarTurnoButton({ turnoId }: { turnoId: string }) {
       <button
         type="button"
         onClick={() => setConfirmando(true)}
-        className="rounded-full border border-btm-red px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red hover:text-white"
+        className="rounded-lg border border-btm-red px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red hover:text-white"
       >
         Borrar turno
       </button>
@@ -25,7 +25,7 @@ export function EliminarTurnoButton({ turnoId }: { turnoId: string }) {
         <button
           type="button"
           onClick={() => setConfirmando(false)}
-          className="flex-1 rounded-full border border-black/15 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+          className="flex-1 rounded-lg border border-black/15 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
         >
           Cancelar
         </button>
@@ -33,7 +33,7 @@ export function EliminarTurnoButton({ turnoId }: { turnoId: string }) {
           <input type="hidden" name="turno_id" value={turnoId} />
           <button
             type="submit"
-            className="w-full rounded-full bg-btm-red px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy"
+            className="w-full rounded-lg bg-btm-red px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy"
           >
             Sí, borrar
           </button>

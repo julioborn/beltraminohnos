@@ -167,14 +167,14 @@ export function NearbyResults({
               <button
                 type="button"
                 onClick={() => setSelectedIds(new Set())}
-                className="cursor-pointer rounded-full border border-black/15 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                className="cursor-pointer rounded-lg border border-black/15 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
               >
                 Limpiar
               </button>
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="cursor-pointer rounded-full bg-btm-navy px-5 py-2 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
+                className="cursor-pointer rounded-lg bg-btm-navy px-5 py-2 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
               >
                 Crear reparto
               </button>
@@ -211,14 +211,14 @@ export function NearbyResults({
               <button
                 type="button"
                 onClick={() => router.push(`/pedidos/${pendingOrder.id}`)}
-                className="flex-1 cursor-pointer rounded-full bg-btm-navy px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red"
+                className="flex-1 cursor-pointer rounded-lg bg-btm-navy px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red"
               >
                 Ver {pendingOrder.numero}
               </button>
               <button
                 type="button"
                 onClick={() => setPendingOrder(null)}
-                className="flex-1 cursor-pointer rounded-full border border-black/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                className="flex-1 cursor-pointer rounded-lg border border-black/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
               >
                 Seguir acá
               </button>

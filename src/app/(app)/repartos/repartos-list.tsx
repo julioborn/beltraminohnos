@@ -109,14 +109,14 @@ export function RepartosList({
                       type="button"
                       onClick={() => handleDelete(r)}
                       disabled={deletingId === r.id}
-                      className="cursor-pointer rounded-full bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
+                      className="cursor-pointer rounded-lg bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
                     >
                       {deletingId === r.id ? "Eliminando..." : "Sí, eliminar"}
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(null)}
-                      className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                      className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                     >
                       Cancelar
                     </button>
@@ -127,14 +127,14 @@ export function RepartosList({
                   <button
                     type="button"
                     onClick={() => setEditingId(r.id)}
-                    className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-btm-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+                    className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-btm-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
                   >
                     <PencilIcon /> Editar
                   </button>
                   <button
                     type="button"
                     onClick={() => askDelete(r.id)}
-                    className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-btm-red/40 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red/10"
+                    className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-btm-red/40 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red/10"
                   >
                     <TrashIcon /> Eliminar
                   </button>
@@ -185,14 +185,14 @@ export function RepartosList({
                             type="button"
                             onClick={() => handleDelete(r)}
                             disabled={deletingId === r.id}
-                            className="cursor-pointer rounded-full bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
+                            className="cursor-pointer rounded-lg bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
                           >
                             {deletingId === r.id ? "..." : "Sí"}
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                            className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                           >
                             No
                           </button>

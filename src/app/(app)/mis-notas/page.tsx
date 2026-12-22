@@ -18,14 +18,14 @@ export default async function MisNotasPage() {
       <div className="flex flex-col gap-3 sm:flex-row">
         <Link
           href="/pedidos/nuevo"
-          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-btm-navy px-6 py-4 font-display text-sm font-bold uppercase tracking-wide text-white shadow-[0_4px_14px_-4px_rgba(20,29,58,0.35)] hover:bg-btm-red"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-btm-navy px-6 py-4 font-display text-sm font-bold uppercase tracking-wide text-white shadow-[0_4px_14px_-4px_rgba(20,29,58,0.35)] hover:bg-btm-red"
         >
           + Nueva nota de pedido
         </Link>
         {misucursal && (
           <Link
             href="/consignaciones/mi-sucursal"
-            className="flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-btm-navy px-6 py-4 font-display text-sm font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+            className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-btm-navy px-6 py-4 font-display text-sm font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
           >
             Consignaciones
           </Link>
@@ -57,7 +57,7 @@ export default async function MisNotasPage() {
                   </div>
                   <a
                     href={`/mis-notas/${n.id}/pdf`}
-                    className="rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+                    className="rounded-lg border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
                   >
                     PDF
                   </a>

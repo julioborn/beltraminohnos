@@ -10,8 +10,8 @@ export default function Loading() {
       <div className="flex flex-col gap-4 rounded-lg border border-black/10 p-4 sm:p-5">
         <div className="flex flex-wrap gap-2">
           <div className="h-9 w-48 animate-pulse rounded-md bg-black/5" />
-          <div className="h-9 w-28 animate-pulse rounded-full bg-black/5" />
-          <div className="h-9 w-28 animate-pulse rounded-full bg-black/5" />
+          <div className="h-9 w-28 animate-pulse rounded-lg bg-black/5" />
+          <div className="h-9 w-28 animate-pulse rounded-lg bg-black/5" />
         </div>
         <div className="h-40 animate-pulse rounded-lg bg-black/5" />
         <div className="flex flex-col gap-2">

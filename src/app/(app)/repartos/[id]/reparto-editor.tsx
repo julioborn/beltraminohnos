@@ -60,7 +60,7 @@ export function RepartoEditor({
       <button
         type="button"
         onClick={() => setEditing(true)}
-        className="flex w-fit cursor-pointer items-center gap-1.5 self-end rounded-full border border-btm-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+        className="flex w-fit cursor-pointer items-center gap-1.5 self-end rounded-lg border border-btm-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
       >
         <PencilIcon /> Editar reparto
       </button>

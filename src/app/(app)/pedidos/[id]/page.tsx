@@ -199,7 +199,7 @@ export default async function NotaDetallePage({
               <form action={marcarFabricadoAction}>
                 <button
                   type="submit"
-                  className="w-full cursor-pointer rounded-full bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
+                  className="w-full cursor-pointer rounded-lg bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
                 >
                   Marcar todo como {PRODUCCION_LABELS.FABRICADO}
                 </button>
@@ -209,7 +209,7 @@ export default async function NotaDetallePage({
               <form action={marcarEntregadoAction}>
                 <button
                   type="submit"
-                  className="w-full cursor-pointer rounded-full bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
+                  className="w-full cursor-pointer rounded-lg bg-btm-navy px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
                 >
                   Marcar todo como {LOGISTICA_LABELS.ENTREGADO}
                 </button>
@@ -221,7 +221,7 @@ export default async function NotaDetallePage({
                     type="button"
                     disabled
                     title="Marcá primero como Fabricado"
-                    className="w-full cursor-not-allowed rounded-full bg-btm-black/10 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/40"
+                    className="w-full cursor-not-allowed rounded-lg bg-btm-black/10 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/40"
                   >
                     Marcar todo como {LOGISTICA_LABELS.ENTREGADO}
                   </button>
@@ -233,13 +233,13 @@ export default async function NotaDetallePage({
               <div className="flex gap-2">
                 <a
                   href={`/pedidos/${order.id}/pdf`}
-                  className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+                  className="flex-1 rounded-lg border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
                 >
                   PDF
                 </a>
                 <a
                   href={`/pedidos/${order.id}/excel`}
-                  className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+                  className="flex-1 rounded-lg border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
                 >
                   Excel
                 </a>

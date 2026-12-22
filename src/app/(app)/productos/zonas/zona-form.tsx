@@ -62,7 +62,7 @@ export function ZonaForm({ zona, onDone }: { zona?: ZonaInicial; onDone?: () => 
         <button
           type="submit"
           disabled={pending}
-          className="self-start rounded-full bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+          className="self-start rounded-lg bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Guardando..." : zona ? "Guardar cambios" : "Crear zona"}
         </button>
@@ -70,7 +70,7 @@ export function ZonaForm({ zona, onDone }: { zona?: ZonaInicial; onDone?: () => 
           <button
             type="button"
             onClick={onDone}
-            className="rounded-full border border-black/15 px-6 py-2.5 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+            className="rounded-lg border border-black/15 px-6 py-2.5 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
           >
             Cancelar
           </button>

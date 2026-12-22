@@ -139,7 +139,7 @@ export function ClienteReportFilters({
                 type="button"
                 disabled={pending}
                 onClick={() => pushParams((params) => params.set("anio", String(y)))}
-                className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
                   y === selectedAnio
                     ? "border-btm-navy bg-btm-navy text-white"
                     : "border-black/15 text-btm-black/70 hover:border-btm-navy"
@@ -158,7 +158,7 @@ export function ClienteReportFilters({
               type="button"
               disabled={pending}
               onClick={() => pushParams((params) => params.delete("mes"))}
-              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
                 !selectedMes ? "border-btm-navy bg-btm-navy text-white" : "border-black/15 text-btm-black/70 hover:border-btm-navy"
               }`}
             >
@@ -170,7 +170,7 @@ export function ClienteReportFilters({
                 type="button"
                 disabled={pending}
                 onClick={() => pushParams((params) => params.set("mes", String(i + 1)))}
-                className={`rounded-full border px-3 py-1.5 text-xs font-semibold capitalize transition-colors disabled:opacity-60 ${
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold capitalize transition-colors disabled:opacity-60 ${
                   selectedMes === i + 1
                     ? "border-btm-navy bg-btm-navy text-white"
                     : "border-black/15 text-btm-black/70 hover:border-btm-navy"

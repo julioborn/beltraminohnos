@@ -17,7 +17,7 @@ type ItemStatus = {
 
 const CAPTION = "text-[10px] font-semibold uppercase tracking-wide text-btm-black/40";
 const BUTTON_BASE =
-  "cursor-pointer rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide disabled:cursor-wait disabled:opacity-50";
+  "cursor-pointer rounded-lg border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide disabled:cursor-wait disabled:opacity-50";
 const BUTTON_PRIMARY = `${BUTTON_BASE} border-btm-navy text-btm-navy hover:bg-btm-navy hover:text-white`;
 const BUTTON_GHOST = `${BUTTON_BASE} border-black/20 text-btm-black/60 hover:border-btm-red hover:text-btm-red`;
 

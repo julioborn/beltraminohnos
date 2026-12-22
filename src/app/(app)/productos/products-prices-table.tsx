@@ -152,31 +152,31 @@ export function ProductsPricesTable({
           <div className="flex flex-wrap gap-2">
             <Link
               href="/productos/importar-precios"
-              className="rounded-full bg-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
+              className="rounded-lg bg-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
             >
               Actualizar lista de precios
             </Link>
             <Link
               href="/productos/pendientes"
-              className="rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+              className="rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
             >
               Pendientes por producto
             </Link>
             <Link
               href="/productos/zonas"
-              className="rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+              className="rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
             >
               Zonas
             </Link>
             <a
               href="/productos/pdf"
-              className="rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+              className="rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
             >
               PDF
             </a>
             <a
               href="/productos/excel"
-              className="rounded-full border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+              className="rounded-lg border border-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
             >
               Excel
             </a>
@@ -213,7 +213,7 @@ export function ProductsPricesTable({
                 key={t}
                 type="button"
                 onClick={() => setTab(t)}
-                className={`cursor-pointer rounded-full px-4 py-2 font-display text-xs font-bold uppercase tracking-wide transition-colors ${
+                className={`cursor-pointer rounded-lg px-4 py-2 font-display text-xs font-bold uppercase tracking-wide transition-colors ${
                   tab === t ? "bg-btm-navy text-white" : "border border-btm-navy text-btm-navy hover:bg-btm-navy/10"
                 }`}
               >
@@ -224,7 +224,7 @@ export function ProductsPricesTable({
           <select
             value={zoneId}
             onChange={(e) => setZoneId(e.target.value)}
-            className="cursor-pointer rounded-full border border-btm-navy px-4 py-2 font-display text-xs font-bold uppercase tracking-wide text-btm-navy focus:outline-none focus:ring-1 focus:ring-btm-navy"
+            className="cursor-pointer rounded-lg border border-btm-navy px-4 py-2 font-display text-xs font-bold uppercase tracking-wide text-btm-navy focus:outline-none focus:ring-1 focus:ring-btm-navy"
           >
             {zones.map((z) => (
               <option key={z.id} value={z.id}>
@@ -260,14 +260,14 @@ export function ProductsPricesTable({
                       type="button"
                       onClick={() => saveEdit(product)}
                       disabled={savingId === product.id}
-                      className="cursor-pointer rounded-full bg-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
+                      className="cursor-pointer rounded-lg bg-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
                     >
                       {savingId === product.id ? "Guardando..." : "Guardar"}
                     </button>
                     <button
                       type="button"
                       onClick={() => cancelEdit(product)}
-                      className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                      className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                     >
                       Cancelar
                     </button>
@@ -282,14 +282,14 @@ export function ProductsPricesTable({
                       type="button"
                       onClick={() => handleDelete(product)}
                       disabled={deletingId === product.id}
-                      className="cursor-pointer rounded-full bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
+                      className="cursor-pointer rounded-lg bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
                     >
                       {deletingId === product.id ? "Eliminando..." : "Sí, eliminar"}
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(null)}
-                      className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                      className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                     >
                       Cancelar
                     </button>
@@ -321,7 +321,7 @@ export function ProductsPricesTable({
                   <button
                     type="button"
                     onClick={() => handleToggleActive(product.id, !product.active)}
-                    className={`self-start cursor-pointer rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
+                    className={`self-start cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
                       product.active
                         ? "bg-btm-fabricado-bg text-green-900 hover:bg-green-200"
                         : "bg-black/10 text-btm-black/60 hover:bg-black/15"
@@ -412,7 +412,7 @@ export function ProductsPricesTable({
                     <button
                       type="button"
                       onClick={() => handleToggleActive(product.id, !product.active)}
-                      className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
+                      className={`cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
                         product.active
                           ? "bg-btm-fabricado-bg text-green-900 hover:bg-green-200"
                           : "bg-black/10 text-btm-black/60 hover:bg-black/15"
@@ -457,14 +457,14 @@ export function ProductsPricesTable({
                           type="button"
                           onClick={() => saveEdit(product)}
                           disabled={savingId === product.id}
-                          className="cursor-pointer rounded-full bg-btm-navy px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
+                          className="cursor-pointer rounded-lg bg-btm-navy px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
                         >
                           {savingId === product.id ? "..." : "OK"}
                         </button>
                         <button
                           type="button"
                           onClick={() => cancelEdit(product)}
-                          className="cursor-pointer rounded-full border border-black/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                          className="cursor-pointer rounded-lg border border-black/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                         >
                           X
                         </button>
@@ -476,14 +476,14 @@ export function ProductsPricesTable({
                             type="button"
                             onClick={() => handleDelete(product)}
                             disabled={deletingId === product.id}
-                            className="cursor-pointer rounded-full bg-btm-red px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
+                            className="cursor-pointer rounded-lg bg-btm-red px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60"
                           >
                             {deletingId === product.id ? "..." : "Sí"}
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="cursor-pointer rounded-full border border-black/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                            className="cursor-pointer rounded-lg border border-black/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                           >
                             No
                           </button>

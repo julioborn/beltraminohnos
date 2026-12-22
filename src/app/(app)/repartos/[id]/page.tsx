@@ -53,13 +53,13 @@ export default async function RepartoDetallePage({
         <div className="flex gap-2">
           <a
             href={`/repartos/${reparto.id}/export/pdf`}
-            className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white sm:flex-none"
+            className="flex-1 rounded-lg border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white sm:flex-none"
           >
             Exportar PDF
           </a>
           <a
             href={`/repartos/${reparto.id}/export/excel`}
-            className="flex-1 rounded-full border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white sm:flex-none"
+            className="flex-1 rounded-lg border border-btm-navy px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white sm:flex-none"
           >
             Exportar Excel
           </a>

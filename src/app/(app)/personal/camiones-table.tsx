@@ -183,10 +183,10 @@ export function CamionesTable({ camiones, choferes }: { camiones: Camion[]; chof
                     </select>
                   </div>
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => saveEdit(camion)} disabled={savingId === camion.id} className="cursor-pointer rounded-full bg-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60">
+                    <button type="button" onClick={() => saveEdit(camion)} disabled={savingId === camion.id} className="cursor-pointer rounded-lg bg-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60">
                       {savingId === camion.id ? "Guardando..." : "Guardar"}
                     </button>
-                    <button type="button" onClick={() => cancelEdit(camion)} className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5">
+                    <button type="button" onClick={() => cancelEdit(camion)} className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5">
                       Cancelar
                     </button>
                   </div>
@@ -196,10 +196,10 @@ export function CamionesTable({ camiones, choferes }: { camiones: Camion[]; chof
                   <p className="text-sm text-btm-black/70">¿Eliminar &ldquo;{camion.dominio}&rdquo;?</p>
                   {deleteError?.id === camion.id && <p className="text-xs text-btm-red">{deleteError.message}</p>}
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => handleDelete(camion)} disabled={deletingId === camion.id} className="cursor-pointer rounded-full bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60">
+                    <button type="button" onClick={() => handleDelete(camion)} disabled={deletingId === camion.id} className="cursor-pointer rounded-lg bg-btm-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60">
                       {deletingId === camion.id ? "Eliminando..." : "Sí, eliminar"}
                     </button>
-                    <button type="button" onClick={() => setConfirmDeleteId(null)} className="cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5">
+                    <button type="button" onClick={() => setConfirmDeleteId(null)} className="cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5">
                       Cancelar
                     </button>
                   </div>
@@ -224,7 +224,7 @@ export function CamionesTable({ camiones, choferes }: { camiones: Camion[]; chof
                   <button
                     type="button"
                     onClick={() => handleToggleActive(camion.id, !camion.active)}
-                    className={`self-start cursor-pointer rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
+                    className={`self-start cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
                       camion.active ? "bg-btm-fabricado-bg text-green-900 hover:bg-green-200" : "bg-black/10 text-btm-black/60 hover:bg-black/15"
                     }`}
                   >
@@ -280,10 +280,10 @@ export function CamionesTable({ camiones, choferes }: { camiones: Camion[]; chof
                       <td className="px-3 py-2 text-btm-black/40">—</td>
                       <td className="px-3 py-2">
                         <div className="flex gap-1">
-                          <button type="button" onClick={() => saveEdit(camion)} disabled={savingId === camion.id} className="cursor-pointer rounded-full bg-btm-navy px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60">
+                          <button type="button" onClick={() => saveEdit(camion)} disabled={savingId === camion.id} className="cursor-pointer rounded-lg bg-btm-navy px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60">
                             {savingId === camion.id ? "..." : "OK"}
                           </button>
-                          <button type="button" onClick={() => cancelEdit(camion)} className="cursor-pointer rounded-full border border-black/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5">
+                          <button type="button" onClick={() => cancelEdit(camion)} className="cursor-pointer rounded-lg border border-black/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5">
                             X
                           </button>
                         </div>
@@ -301,7 +301,7 @@ export function CamionesTable({ camiones, choferes }: { camiones: Camion[]; chof
                         <button
                           type="button"
                           onClick={() => handleToggleActive(camion.id, !camion.active)}
-                          className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
+                          className={`cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold uppercase tracking-wide transition-colors ${
                             camion.active ? "bg-btm-fabricado-bg text-green-900 hover:bg-green-200" : "bg-black/10 text-btm-black/60 hover:bg-black/15"
                           }`}
                         >
@@ -312,10 +312,10 @@ export function CamionesTable({ camiones, choferes }: { camiones: Camion[]; chof
                         {isConfirmingDelete ? (
                           <div className="flex flex-col gap-1">
                             <div className="flex gap-1">
-                              <button type="button" onClick={() => handleDelete(camion)} disabled={deletingId === camion.id} className="cursor-pointer rounded-full bg-btm-red px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60">
+                              <button type="button" onClick={() => handleDelete(camion)} disabled={deletingId === camion.id} className="cursor-pointer rounded-lg bg-btm-red px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy disabled:opacity-60">
                                 {deletingId === camion.id ? "..." : "Sí"}
                               </button>
-                              <button type="button" onClick={() => setConfirmDeleteId(null)} className="cursor-pointer rounded-full border border-black/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5">
+                              <button type="button" onClick={() => setConfirmDeleteId(null)} className="cursor-pointer rounded-lg border border-black/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5">
                                 No
                               </button>
                             </div>

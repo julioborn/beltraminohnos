@@ -23,7 +23,7 @@ export function EditarCiclosForm({
       <button
         type="submit"
         disabled={pending || Number(ciclos) === ciclosIniciales}
-        className="self-start rounded-full bg-btm-navy px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+        className="self-start rounded-lg bg-btm-navy px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Guardando..." : "Guardar ciclos"}
       </button>

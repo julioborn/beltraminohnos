@@ -34,7 +34,7 @@ export default async function ProduccionPage({
         </div>
         <Link
           href="/produccion/formulas"
-          className="rounded-full bg-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
+          className="rounded-lg bg-btm-navy px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
         >
           Fórmulas
         </Link>

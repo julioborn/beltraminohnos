@@ -73,7 +73,7 @@ export function MobileMenu({ navLinks, fullName }: { navLinks: NavLink[]; fullNa
                 <button
                   type="button"
                   onClick={() => setConfirmingLogout(true)}
-                  className="w-full rounded-full border border-btm-red px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red hover:text-white"
+                  className="w-full rounded-lg border border-btm-red px-4 py-2 text-xs font-semibold uppercase tracking-wide text-btm-red hover:bg-btm-red hover:text-white"
                 >
                   Cerrar sesión
                 </button>
@@ -84,14 +84,14 @@ export function MobileMenu({ navLinks, fullName }: { navLinks: NavLink[]; fullNa
                     <button
                       type="button"
                       onClick={() => setConfirmingLogout(false)}
-                      className="flex-1 rounded-full border border-black/15 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+                      className="flex-1 rounded-lg border border-black/15 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
                     >
                       Cancelar
                     </button>
                     <form action={logout} className="flex-1">
                       <button
                         type="submit"
-                        className="w-full rounded-full bg-btm-red px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy"
+                        className="w-full rounded-lg bg-btm-red px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-navy"
                       >
                         Sí, salir
                       </button>

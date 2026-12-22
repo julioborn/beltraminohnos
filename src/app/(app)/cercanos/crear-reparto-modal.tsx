@@ -81,7 +81,7 @@ export function CrearRepartoModal({
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 cursor-pointer rounded-full border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/60 hover:bg-black/5"
+            className="shrink-0 cursor-pointer rounded-lg border border-black/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-black/60 hover:bg-black/5"
           >
             Cerrar
           </button>
@@ -218,7 +218,7 @@ export function CrearRepartoModal({
             <button
               type="submit"
               disabled={pending}
-              className="cursor-pointer rounded-full bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
+              className="cursor-pointer rounded-lg bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:opacity-60"
             >
               {pending ? "Creando..." : "Crear reparto"}
             </button>
@@ -226,7 +226,7 @@ export function CrearRepartoModal({
               type="button"
               onClick={onClose}
               disabled={pending}
-              className="cursor-pointer rounded-full border border-black/15 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+              className="cursor-pointer rounded-lg border border-black/15 px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
             >
               Cancelar
             </button>

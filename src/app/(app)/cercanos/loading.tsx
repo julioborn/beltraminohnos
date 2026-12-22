@@ -7,8 +7,8 @@ export default function Loading() {
           <div className="h-4 w-72 animate-pulse rounded bg-black/5" />
         </div>
         <div className="flex gap-2">
-          <div className="h-9 w-28 animate-pulse rounded-full bg-black/5" />
-          <div className="h-9 w-28 animate-pulse rounded-full bg-black/5" />
+          <div className="h-9 w-28 animate-pulse rounded-lg bg-black/5" />
+          <div className="h-9 w-28 animate-pulse rounded-lg bg-black/5" />
         </div>
       </div>
 

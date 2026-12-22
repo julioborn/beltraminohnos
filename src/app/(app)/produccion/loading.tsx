@@ -9,7 +9,7 @@ export default function Loading() {
           <div className="h-7 w-64 animate-pulse rounded bg-black/5" />
           <div className="h-4 w-72 animate-pulse rounded bg-black/5" />
         </div>
-        <div className="h-9 w-28 animate-pulse rounded-full bg-black/10" />
+        <div className="h-9 w-28 animate-pulse rounded-lg bg-black/10" />
       </div>
 
       <div className={cn(cardClassName, "h-20 animate-pulse p-4")} />

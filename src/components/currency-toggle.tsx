@@ -30,7 +30,7 @@ export function CurrencyToggle({ currency, rate }: { currency: Currency; rate: n
       <div
         role="group"
         aria-label="Moneda"
-        className="flex items-center rounded-full border border-white/25 bg-white/10 p-0.5 text-[11px] font-bold disabled:opacity-60"
+        className="flex items-center rounded-lg border border-white/25 bg-white/10 p-0.5 text-[11px] font-bold disabled:opacity-60"
       >
         {(["ARS", "USD"] as const).map((opt) => (
           <button
@@ -39,7 +39,7 @@ export function CurrencyToggle({ currency, rate }: { currency: Currency; rate: n
             aria-pressed={currency === opt}
             onClick={() => select(opt)}
             disabled={pending}
-            className={`rounded-full px-2.5 py-1 transition-colors disabled:cursor-wait ${
+            className={`rounded-lg px-2.5 py-1 transition-colors disabled:cursor-wait ${
               currency === opt ? "bg-white text-btm-navy" : "text-white/60 hover:text-white"
             }`}
           >

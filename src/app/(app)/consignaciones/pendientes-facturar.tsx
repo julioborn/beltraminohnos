@@ -105,7 +105,7 @@ export function PendientesPorProducto({
         type="button"
         onClick={marcarSeleccionados}
         disabled={pending || selected.size === 0}
-        className="self-start rounded-full bg-btm-navy px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+        className="self-start rounded-lg bg-btm-navy px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Marcando..." : "Marcar seleccionados como facturados"}
       </button>
@@ -183,7 +183,7 @@ export function PendientesPorCliente({
         type="button"
         onClick={marcarSeleccionados}
         disabled={pending || selected.size === 0}
-        className="self-start rounded-full bg-btm-navy px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+        className="self-start rounded-lg bg-btm-navy px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Marcando..." : "Marcar seleccionados como facturados"}
       </button>

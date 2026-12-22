@@ -11,7 +11,7 @@ export function FinalizarTurnoButton({ turnoId }: { turnoId: string }) {
       <button
         type="button"
         onClick={() => setConfirmando(true)}
-        className="rounded-full bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red"
+        className="rounded-lg bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red"
       >
         Finalizar turno
       </button>
@@ -27,7 +27,7 @@ export function FinalizarTurnoButton({ turnoId }: { turnoId: string }) {
         <button
           type="button"
           onClick={() => setConfirmando(false)}
-          className="flex-1 rounded-full border border-black/15 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+          className="flex-1 rounded-lg border border-black/15 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
         >
           Cancelar
         </button>
@@ -35,7 +35,7 @@ export function FinalizarTurnoButton({ turnoId }: { turnoId: string }) {
           <input type="hidden" name="turno_id" value={turnoId} />
           <button
             type="submit"
-            className="w-full rounded-full bg-btm-navy px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red"
+            className="w-full rounded-lg bg-btm-navy px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red"
           >
             Sí, finalizar
           </button>

@@ -95,7 +95,7 @@ export function ParadasEditor({ turnoId, paradas }: { turnoId: string; paradas: 
           <button
             type="submit"
             disabled={pending}
-            className="shrink-0 rounded-full bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+            className="shrink-0 rounded-lg bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? "Guardando..." : "Agregar"}
           </button>
@@ -104,7 +104,7 @@ export function ParadasEditor({ turnoId, paradas }: { turnoId: string; paradas: 
         <button
           type="button"
           onClick={() => setMostrarForm(true)}
-          className="self-start rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+          className="self-start rounded-lg border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
         >
           + Agregar parada
         </button>

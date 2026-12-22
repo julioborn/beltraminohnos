@@ -33,7 +33,7 @@ export function EditarEmbolsadoForm({
         <button
           type="submit"
           disabled={pending || Number(bolsasEmbolsadas || 0) === (bolsasEmbolsadasInicial ?? 0)}
-          className="shrink-0 rounded-full bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+          className="shrink-0 rounded-lg bg-btm-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Guardando..." : "Guardar"}
         </button>

@@ -48,7 +48,7 @@ export function StockDepositoSection({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="shrink-0 cursor-pointer rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+          className="shrink-0 cursor-pointer rounded-lg border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
         >
           {open ? "Cerrar" : "+ Cargar stock"}
         </button>
@@ -100,7 +100,7 @@ export function StockDepositoSection({
           <button
             type="submit"
             disabled={pending}
-            className="shrink-0 rounded-full bg-btm-navy px-5 py-2 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+            className="shrink-0 rounded-lg bg-btm-navy px-5 py-2 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? "Guardando..." : "Cargar"}
           </button>

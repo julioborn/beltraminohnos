@@ -132,7 +132,7 @@ export function PriceImportForm() {
               type="button"
               onClick={handleConfirm}
               disabled={applying || changedRows.length === 0}
-              className="cursor-pointer rounded-full bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+              className="cursor-pointer rounded-lg bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
             >
               {applying ? "Aplicando..." : "Confirmar actualización"}
             </button>

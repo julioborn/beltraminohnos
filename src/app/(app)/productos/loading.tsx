@@ -11,16 +11,16 @@ export default function Loading() {
             <div className="h-4 w-80 animate-pulse rounded bg-black/5" />
           </div>
           <div className="flex flex-wrap gap-2">
-            <div className="h-9 w-40 animate-pulse rounded-full bg-black/10" />
-            <div className="h-9 w-36 animate-pulse rounded-full bg-black/5" />
-            <div className="h-9 w-20 animate-pulse rounded-full bg-black/5" />
+            <div className="h-9 w-40 animate-pulse rounded-lg bg-black/10" />
+            <div className="h-9 w-36 animate-pulse rounded-lg bg-black/5" />
+            <div className="h-9 w-20 animate-pulse rounded-lg bg-black/5" />
           </div>
         </div>
         <div className="h-16 animate-pulse rounded-lg bg-black/5" />
         <div className="flex gap-2">
-          <div className="h-9 w-28 animate-pulse rounded-full bg-black/5" />
-          <div className="h-9 w-28 animate-pulse rounded-full bg-black/5" />
-          <div className="h-9 w-32 animate-pulse rounded-full bg-black/5" />
+          <div className="h-9 w-28 animate-pulse rounded-lg bg-black/5" />
+          <div className="h-9 w-28 animate-pulse rounded-lg bg-black/5" />
+          <div className="h-9 w-32 animate-pulse rounded-lg bg-black/5" />
         </div>
       </div>
 

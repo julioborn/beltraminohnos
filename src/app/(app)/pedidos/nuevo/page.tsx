@@ -28,7 +28,7 @@ export default async function NuevaNotaPage({
           {nota && (
             <a
               href={`/mis-notas/${nota}/pdf`}
-              className="rounded-full bg-btm-navy px-4 py-2 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
+              className="rounded-lg bg-btm-navy px-4 py-2 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red"
             >
               Descargar PDF
             </a>
