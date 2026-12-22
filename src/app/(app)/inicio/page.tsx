@@ -217,7 +217,7 @@ function HomeCard({
       href={href}
       className={cn(cardClassName, "btm-card-hover group flex flex-col items-center gap-1.5 px-2 py-4 text-center sm:gap-3 sm:px-5 sm:py-7")}
     >
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-btm-navy/10 text-btm-navy shadow-[0_4px_14px_-4px_rgba(20,29,58,0.25)] transition-colors group-hover:bg-btm-red group-hover:text-white sm:h-12 sm:w-12 [&_svg]:h-4 [&_svg]:w-4 sm:[&_svg]:h-5 sm:[&_svg]:w-5">
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-btm-red/10 text-btm-red shadow-[0_4px_14px_-4px_rgba(20,29,58,0.25)] transition-colors group-hover:bg-btm-navy group-hover:text-white sm:h-12 sm:w-12 [&_svg]:h-4 [&_svg]:w-4 sm:[&_svg]:h-5 sm:[&_svg]:w-5">
         {icon}
       </span>
       <span className="font-display text-[11px] font-extrabold uppercase tracking-wide text-btm-navy sm:text-sm">
