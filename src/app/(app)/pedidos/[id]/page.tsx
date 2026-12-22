@@ -250,55 +250,40 @@ export default async function NotaDetallePage({
 
       <Card title="Historial">
         {history && history.length > 0 ? (
-          <details className="group">
-            <summary
-              role="button"
-              className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-full border border-btm-navy/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-btm-navy transition-colors hover:bg-btm-navy/5 [&::-webkit-details-marker]:hidden"
-            >
-              <svg
-                className="h-3.5 w-3.5 transition-transform group-open:rotate-90"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden
-              >
-                <path d="M6 4l6 6-6 6V4z" />
-              </svg>
-              Ver cambios
-              <span className="rounded-full bg-btm-navy px-2 py-0.5 text-[10px] font-bold text-white">{history.length}</span>
-            </summary>
-            <ol className="mt-4 flex gap-6 overflow-x-auto pb-2">
-              {history.map((h, i) => (
-                <li
-                  key={h.id}
-                  className={`relative flex w-44 shrink-0 flex-col gap-1.5 border-t-2 pt-3 ${
-                    i === history.length - 1 ? "border-btm-navy" : "border-black/10"
-                  }`}
-                >
-                  <span
-                    className={`absolute -top-[5px] left-0 h-2 w-2 rounded-full ${
-                      i === history.length - 1 ? "bg-btm-navy" : "bg-black/20"
-                    }`}
-                    aria-hidden
-                  />
-                  <span className="text-xs text-btm-black/50">
-                    {new Date(h.changed_at).toLocaleString("es-AR")}
-                  </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-btm-black/40">
-                    {h.order_item_id
-                      ? `${itemNameById.get(h.order_item_id) ?? "Producto"} · ${h.campo === "PRODUCCION" ? "Producción" : "Entrega"}`
-                      : h.campo === "PRODUCCION"
-                        ? "Producción (nota completa)"
-                        : "Entrega (nota completa)"}
-                  </span>
-                  {h.campo === "PRODUCCION" ? (
-                    <ProduccionBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "FABRICADO"} />
-                  ) : (
-                    <LogisticaBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "ENTREGADO"} />
-                  )}
-                </li>
-              ))}
-            </ol>
-          </details>
+          <div className="relative mt-1">
+            {/* Una sola línea continua de punta a punta; cada evento es un punto sobre ella, no un segmento propio */}
+            <div className="absolute left-0 right-0 top-[5px] h-0.5 bg-black/10" aria-hidden />
+            <div className="flex gap-8 overflow-x-auto pb-1">
+              {history.map((h, i) => {
+                const isLast = i === history.length - 1;
+                return (
+                  <div key={h.id} className="relative flex w-44 shrink-0 flex-col gap-1.5 pt-5">
+                    <span
+                      className={`absolute left-0 top-0 h-3 w-3 rounded-full border-2 border-white ${
+                        isLast ? "bg-btm-navy" : "bg-black/25"
+                      }`}
+                      aria-hidden
+                    />
+                    <span className="text-xs text-btm-black/50">
+                      {new Date(h.changed_at).toLocaleString("es-AR")}
+                    </span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wide text-btm-black/40">
+                      {h.order_item_id
+                        ? `${itemNameById.get(h.order_item_id) ?? "Producto"} · ${h.campo === "PRODUCCION" ? "Producción" : "Entrega"}`
+                        : h.campo === "PRODUCCION"
+                          ? "Producción (nota completa)"
+                          : "Entrega (nota completa)"}
+                    </span>
+                    {h.campo === "PRODUCCION" ? (
+                      <ProduccionBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "FABRICADO"} />
+                    ) : (
+                      <LogisticaBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "ENTREGADO"} />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         ) : (
           <p className="text-sm text-btm-black/50">Sin cambios registrados.</p>
         )}
@@ -310,7 +295,7 @@ export default async function NotaDetallePage({
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className={cn(cardClassName, "flex flex-col gap-3 p-4 sm:p-5")}>
-      <h2 className="font-display text-sm font-bold uppercase tracking-wide text-btm-navy">{title}</h2>
+      <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-btm-navy">{title}</h2>
       {children}
     </section>
   );
