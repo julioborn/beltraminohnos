@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BrandTexture } from "@/components/brand-texture";
+import { cardClassName } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { getAuthUser, getProfileRole, hasFullAccess } from "@/lib/auth/role";
 import { getSucursalByProfileId } from "@/lib/data/consignaciones";
 import { createClient } from "@/lib/supabase/server";
@@ -214,7 +216,7 @@ function HomeCard({
   return (
     <Link
       href={href}
-      className="btm-card btm-card-hover group flex flex-col items-center gap-1.5 px-2 py-4 text-center sm:gap-3 sm:px-5 sm:py-7"
+      className={cn(cardClassName, "btm-card-hover group flex flex-col items-center gap-1.5 px-2 py-4 text-center sm:gap-3 sm:px-5 sm:py-7")}
     >
       <span className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors sm:h-12 sm:w-12 [&_svg]:h-4 [&_svg]:w-4 sm:[&_svg]:h-5 sm:[&_svg]:w-5 ${accentClasses}`}>
         {icon}
@@ -224,6 +226,23 @@ function HomeCard({
       </span>
       <span className="hidden text-xs text-btm-black/50 sm:block">{description}</span>
     </Link>
+  );
+}
+
+// Eyebrow + línea: hace visible la agrupación temática de las cards de abajo
+// (antes solo existía en el orden del código, el usuario no tenía forma de
+// saber que las filas comparten un tema). Estructura, no decoración.
+function HomeSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-3 px-1">
+        <span className="shrink-0 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-btm-navy/45 sm:text-[11px]">
+          {title}
+        </span>
+        <span className="h-px flex-1 bg-btm-navy/10" aria-hidden />
+      </div>
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">{children}</div>
+    </div>
   );
 }
 
@@ -249,12 +268,15 @@ export default async function InicioPage() {
     ...(veProduccion ? [PRODUCCION_ADMIN_CARD] : []),
   ];
 
-  const cards = [
-    ...ROW_1.map((item) => ({ ...item, accent: "red" as const })),
-    ...row2.map((item) => ({ ...item, accent: item.href === "/productos" ? ("red" as const) : ("navy" as const) })),
-    ...row3.map((item) => ({ ...item, accent: "navy" as const })),
-    ...row4.map((item) => ({ ...item, accent: "navy" as const })),
-  ];
+  const sections: { title: string; items: (typeof ROW_1[number] & { accent: "red" | "navy" })[] }[] = [
+    { title: "Pedidos y logística", items: ROW_1.map((item) => ({ ...item, accent: "red" as const })) },
+    {
+      title: "Producto y fabricación",
+      items: row2.map((item) => ({ ...item, accent: item.href === "/productos" ? ("red" as const) : ("navy" as const) })),
+    },
+    { title: "Análisis", items: row3.map((item) => ({ ...item, accent: "navy" as const })) },
+    { title: "Comercial y equipo", items: row4.map((item) => ({ ...item, accent: "navy" as const })) },
+  ].filter((section) => section.items.length > 0);
 
   return (
     <div className="relative flex flex-1 flex-col items-center gap-10 overflow-hidden px-6 pt-8 pb-16 sm:pt-12">
@@ -270,12 +292,14 @@ export default async function InicioPage() {
         />
       </div>
 
-      <div className="relative flex w-full max-w-5xl flex-col gap-4">
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-4">
-          {cards.map((item) => (
-            <HomeCard key={item.href} {...item} />
-          ))}
-        </div>
+      <div className="relative flex w-full max-w-5xl flex-col gap-6">
+        {sections.map((section) => (
+          <HomeSection key={section.title} title={section.title}>
+            {section.items.map((item) => (
+              <HomeCard key={item.href} {...item} />
+            ))}
+          </HomeSection>
+        ))}
       </div>
     </div>
   );
