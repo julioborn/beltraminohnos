@@ -177,19 +177,21 @@ export default async function NotaDetallePage({
             </Card>
       </OrderCoreEditor>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <Card title="Detalles de envío">
-          <ShippingForm
-            action={updateShippingAction}
-            choferes={masterData.choferes}
-            choferId={order.chofer?.id ?? ""}
-            camiones={masterData.camiones}
-            camionIds={order.camiones?.map((c) => c.camion?.id).filter((id): id is string => Boolean(id)) ?? []}
-            fechaEntrega={order.fecha_entrega ?? ""}
-            fechaEnvio={order.fecha_envio ?? ""}
-            observaciones={order.observaciones ?? ""}
-          />
-        </Card>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <Card title="Detalles de envío">
+            <ShippingForm
+              action={updateShippingAction}
+              choferes={masterData.choferes}
+              choferId={order.chofer?.id ?? ""}
+              camiones={masterData.camiones}
+              camionIds={order.camiones?.map((c) => c.camion?.id).filter((id): id is string => Boolean(id)) ?? []}
+              fechaEntrega={order.fecha_entrega ?? ""}
+              fechaEnvio={order.fecha_envio ?? ""}
+              observaciones={order.observaciones ?? ""}
+            />
+          </Card>
+        </div>
 
         <Card title="Acciones">
           <div className="flex flex-col gap-3">
@@ -256,23 +258,28 @@ export default async function NotaDetallePage({
             <div className="flex gap-8 overflow-x-auto pb-1">
               {history.map((h, i) => {
                 const isLast = i === history.length - 1;
+                const label = h.order_item_id
+                  ? `${itemNameById.get(h.order_item_id) ?? "Producto"} · ${h.campo === "PRODUCCION" ? "Producción" : "Entrega"}`
+                  : h.campo === "PRODUCCION"
+                    ? "Producción (nota completa)"
+                    : "Entrega (nota completa)";
                 return (
-                  <div key={h.id} className="relative flex w-44 shrink-0 flex-col gap-1.5 pt-5">
+                  <div key={h.id} className="relative flex w-48 shrink-0 flex-col gap-1.5 pt-5">
                     <span
                       className={`absolute left-0 top-0 h-3 w-3 rounded-full border-2 border-white ${
                         isLast ? "bg-btm-navy" : "bg-black/25"
                       }`}
                       aria-hidden
                     />
-                    <span className="text-xs text-btm-black/50">
+                    {/* truncate en vez de dejar que envuelva: así todos los puntos del historial miden exactamente lo mismo de alto */}
+                    <span className="truncate text-xs text-btm-black/50" title={new Date(h.changed_at).toLocaleString("es-AR")}>
                       {new Date(h.changed_at).toLocaleString("es-AR")}
                     </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-btm-black/40">
-                      {h.order_item_id
-                        ? `${itemNameById.get(h.order_item_id) ?? "Producto"} · ${h.campo === "PRODUCCION" ? "Producción" : "Entrega"}`
-                        : h.campo === "PRODUCCION"
-                          ? "Producción (nota completa)"
-                          : "Entrega (nota completa)"}
+                    <span
+                      className="truncate text-[11px] font-semibold uppercase tracking-wide text-btm-black/40"
+                      title={label}
+                    >
+                      {label}
                     </span>
                     {h.campo === "PRODUCCION" ? (
                       <ProduccionBadge estado={h.estado as "PENDIENTE" | "PARCIAL" | "FABRICADO"} />

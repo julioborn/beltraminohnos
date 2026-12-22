@@ -51,16 +51,19 @@ export function ProduccionCell({ orderId, item }: { orderId: string; item: ItemS
     <div className="flex flex-col gap-1.5">
       <span className={CAPTION}>Producción</span>
       <ProduccionBadge estado={item.estado_produccion} />
-      {canFabricar && (
-        <button type="button" disabled={pending} onClick={() => run(() => marcarItemFabricado(orderId, item.id))} className={BUTTON_PRIMARY}>
-          {acting ? "Marcando…" : "Fabricar"}
-        </button>
-      )}
-      {canRevertir && (
-        <button type="button" disabled={pending} onClick={() => run(() => revertirItemFabricado(orderId, item.id))} className={BUTTON_GHOST}>
-          {acting ? "Deshaciendo…" : "Deshacer"}
-        </button>
-      )}
+      {/* Alto fijo: que haya o no botón, la fila no cambia de tamaño */}
+      <div className="flex min-h-[26px] items-center">
+        {canFabricar && (
+          <button type="button" disabled={pending} onClick={() => run(() => marcarItemFabricado(orderId, item.id))} className={BUTTON_PRIMARY}>
+            {acting ? "Marcando…" : "Fabricar"}
+          </button>
+        )}
+        {canRevertir && (
+          <button type="button" disabled={pending} onClick={() => run(() => revertirItemFabricado(orderId, item.id))} className={BUTTON_GHOST}>
+            {acting ? "Deshaciendo…" : "Deshacer"}
+          </button>
+        )}
+      </div>
       {error && <p className="text-[10px] text-btm-red">{error}</p>}
     </div>
   );
@@ -92,16 +95,19 @@ export function EntregaCell({ orderId, item }: { orderId: string; item: ItemStat
     <div className="flex flex-col gap-1.5">
       <span className={CAPTION}>Entrega</span>
       <LogisticaBadge estado={item.estado_logistica} />
-      {canEntregar && (
-        <button type="button" disabled={pending} onClick={() => run(() => marcarItemEntregado(orderId, item.id))} className={BUTTON_PRIMARY}>
-          {acting ? "Marcando…" : "Entregar"}
-        </button>
-      )}
-      {canRevertir && (
-        <button type="button" disabled={pending} onClick={() => run(() => revertirItemEntregado(orderId, item.id))} className={BUTTON_GHOST}>
-          {acting ? "Deshaciendo…" : "Deshacer"}
-        </button>
-      )}
+      {/* Alto fijo: que haya o no botón, la fila no cambia de tamaño */}
+      <div className="flex min-h-[26px] items-center">
+        {canEntregar && (
+          <button type="button" disabled={pending} onClick={() => run(() => marcarItemEntregado(orderId, item.id))} className={BUTTON_PRIMARY}>
+            {acting ? "Marcando…" : "Entregar"}
+          </button>
+        )}
+        {canRevertir && (
+          <button type="button" disabled={pending} onClick={() => run(() => revertirItemEntregado(orderId, item.id))} className={BUTTON_GHOST}>
+            {acting ? "Deshaciendo…" : "Deshacer"}
+          </button>
+        )}
+      </div>
       {error && <p className="text-[10px] text-btm-red">{error}</p>}
     </div>
   );
