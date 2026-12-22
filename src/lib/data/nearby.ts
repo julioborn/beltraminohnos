@@ -11,8 +11,12 @@ export type NearbyFilters = {
   localidad?: string;
   radio?: string;
   estado_logistica?: string;
-  todas?: string;
+  page?: string;
 };
+
+export type NearbyMode = "todas" | "provincia" | "radio" | "sin-centro";
+
+export const NEARBY_PAGE_SIZE = 30;
 
 const DEFAULT_RADIO_KM = 100;
 
@@ -37,52 +41,66 @@ async function fetchCandidateNotes(estadoLogistica?: string) {
 
 export async function getOrderNotesNearby(filters: NearbyFilters) {
   const radioKm = Number(filters.radio) || DEFAULT_RADIO_KM;
+  const page = Math.max(1, Number(filters.page) || 1);
 
-  if (filters.todas === "1") {
-    const notes = await fetchCandidateNotes(filters.estado_logistica);
-    const results = notes.map((n) => ({ ...n, distancia_km: null as number | null }));
-    return { center: null, results, excludedCount: 0, radioKm, todas: true as const };
-  }
-
-  if (!filters.provincia || !filters.localidad) {
-    return { center: null, results: [], excludedCount: 0, radioKm, todas: false as const };
-  }
-
-  const center = await resolveLocality(filters.provincia, filters.localidad);
-  if (!center) {
-    return { center: null, results: [], excludedCount: 0, radioKm, todas: false as const };
-  }
-
-  const notes = await fetchCandidateNotes(filters.estado_logistica);
-
-  const uniquePairs = new Map<string, { provincia: string; localidad: string }>();
-  for (const n of notes) {
-    if (n.provincia && n.localidad) {
-      uniquePairs.set(pairKey(n.provincia, n.localidad), { provincia: n.provincia, localidad: n.localidad });
-    }
-  }
-
-  const coordsByPair = new Map<string, Awaited<ReturnType<typeof resolveLocality>>>();
-  for (const [key, { provincia, localidad }] of uniquePairs) {
-    coordsByPair.set(key, await resolveLocality(provincia, localidad));
-  }
-
+  let mode: NearbyMode;
+  let center: Awaited<ReturnType<typeof resolveLocality>> = null;
   let excludedCount = 0;
-  const withDistance: Array<(typeof notes)[number] & { distancia_km: number }> = [];
+  let allResults: Array<Awaited<ReturnType<typeof fetchCandidateNotes>>[number] & { distancia_km: number | null }> = [];
 
-  for (const n of notes) {
-    const coords = n.provincia && n.localidad ? coordsByPair.get(pairKey(n.provincia, n.localidad)) : null;
-    if (!coords) {
-      excludedCount++;
-      continue;
-    }
-    const distancia_km = haversineKm(center, coords);
-    if (distancia_km <= radioKm) {
-      withDistance.push({ ...n, distancia_km });
+  // Provincia en "Todas" (sin seleccionar) → sin filtro geográfico, todas las notas.
+  if (!filters.provincia) {
+    mode = "todas";
+    const notes = await fetchCandidateNotes(filters.estado_logistica);
+    allResults = notes.map((n) => ({ ...n, distancia_km: null }));
+  } else if (!filters.localidad) {
+    // Provincia elegida pero localidad en "Todas" → todas las notas de esa provincia, sin radio.
+    mode = "provincia";
+    const notes = await fetchCandidateNotes(filters.estado_logistica);
+    allResults = notes.filter((n) => n.provincia === filters.provincia).map((n) => ({ ...n, distancia_km: null }));
+  } else {
+    const resolvedCenter = await resolveLocality(filters.provincia, filters.localidad);
+    if (!resolvedCenter) {
+      mode = "sin-centro";
+    } else {
+      mode = "radio";
+      center = resolvedCenter;
+      const notes = await fetchCandidateNotes(filters.estado_logistica);
+
+      const uniquePairs = new Map<string, { provincia: string; localidad: string }>();
+      for (const n of notes) {
+        if (n.provincia && n.localidad) {
+          uniquePairs.set(pairKey(n.provincia, n.localidad), { provincia: n.provincia, localidad: n.localidad });
+        }
+      }
+
+      const coordsByPair = new Map<string, Awaited<ReturnType<typeof resolveLocality>>>();
+      for (const [key, { provincia, localidad }] of uniquePairs) {
+        coordsByPair.set(key, await resolveLocality(provincia, localidad));
+      }
+
+      const withDistance: Array<(typeof notes)[number] & { distancia_km: number }> = [];
+      for (const n of notes) {
+        const coords = n.provincia && n.localidad ? coordsByPair.get(pairKey(n.provincia, n.localidad)) : null;
+        if (!coords) {
+          excludedCount++;
+          continue;
+        }
+        const distancia_km = haversineKm(center, coords);
+        if (distancia_km <= radioKm) {
+          withDistance.push({ ...n, distancia_km });
+        }
+      }
+
+      withDistance.sort((a, b) => a.distancia_km - b.distancia_km);
+      allResults = withDistance;
     }
   }
 
-  withDistance.sort((a, b) => a.distancia_km - b.distancia_km);
+  const totalCount = allResults.length;
+  const totalPages = Math.max(1, Math.ceil(totalCount / NEARBY_PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const results = allResults.slice((currentPage - 1) * NEARBY_PAGE_SIZE, currentPage * NEARBY_PAGE_SIZE);
 
-  return { center, results: withDistance, excludedCount, radioKm, todas: false as const };
+  return { center, results, excludedCount, radioKm, mode, totalCount, page: currentPage, totalPages };
 }

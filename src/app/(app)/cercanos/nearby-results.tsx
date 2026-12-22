@@ -127,74 +127,28 @@ export function NearbyResults({
         )}
       </div>
 
-      {/* Desktop: table */}
+      {/* Desktop: table. Sin min-width forzado y con columnas combinadas/truncadas
+          a propósito para que entre sin scroll horizontal en una pantalla normal. */}
       <div className="hidden overflow-x-auto rounded-lg border border-black/10 md:block">
-        <table className="w-full min-w-[950px] text-sm">
+        <table className="w-full table-fixed text-sm">
           <thead className="bg-btm-navy text-left text-xs font-semibold uppercase tracking-wide text-white">
             <tr>
-              <th className="w-10 px-4 py-3" />
-              <th className="px-4 py-3">N°</th>
-              <th className="px-4 py-3">Fecha</th>
-              <th className="px-4 py-3">Cliente</th>
-              <th className="px-4 py-3">Localidad</th>
-              <th className="px-4 py-3">Distancia</th>
-              <th className="px-4 py-3">Productos</th>
-              <th className="px-4 py-3">Vendedor</th>
-              <th className="px-4 py-3">Pedido</th>
-              <th className="px-4 py-3">Producción</th>
+              <th className="w-9 px-3 py-3" />
+              <th className="w-24 px-3 py-3">N°</th>
+              <th className="px-3 py-3">Cliente</th>
+              <th className="w-44 px-3 py-3">Localidad</th>
+              <th className="px-3 py-3">Productos</th>
+              <th className="w-36 px-3 py-3">Pedido</th>
+              <th className="w-36 px-3 py-3">Producción</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-black/5">
             {results.map((order) => (
-              <tr
-                key={order.id}
-                onClick={() => goToNote(order)}
-                className="cursor-pointer hover:bg-black/[.02]"
-              >
-                <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-                  <input
-                    type="checkbox"
-                    checked={selectedIds.has(order.id)}
-                    onChange={() => toggle(order.id)}
-                    className="h-4 w-4 cursor-pointer accent-btm-navy"
-                  />
-                </td>
-                <td className="px-4 py-3">
-                  <RowLink href={`/pedidos/${order.id}`} className="font-semibold text-btm-navy hover:text-btm-red">
-                    {order.numero}
-                  </RowLink>
-                </td>
-                <td className="px-4 py-3 text-btm-black/70">{formatFecha(order.fecha)}</td>
-                <td className="px-4 py-3">{order.cliente}</td>
-                <td className="px-4 py-3 text-btm-black/70">
-                  {order.localidad} ({order.provincia})
-                </td>
-                <td className="px-4 py-3">
-                  {order.distancia_km !== null ? (
-                    <span className="rounded-full bg-btm-navy/10 px-2.5 py-1 text-xs font-semibold text-btm-navy">
-                      {Math.round(order.distancia_km)} km
-                    </span>
-                  ) : (
-                    <span className="text-btm-black/40">—</span>
-                  )}
-                </td>
-                <td className="px-4 py-3 text-btm-black/70">
-                  {order.items
-                    .map((it) => `${it.product?.name} (${PACKAGING_LABELS[it.tipo_envase as PackagingType]} x${it.cantidad})`)
-                    .join(", ")}
-                </td>
-                <td className="px-4 py-3 text-btm-black/70">{order.vendedor?.name ?? "—"}</td>
-                <td className="px-4 py-3">
-                  <LogisticaBadge estado={order.estado_logistica} />
-                </td>
-                <td className="px-4 py-3">
-                  <ProduccionBadge estado={order.estado_produccion} />
-                </td>
-              </tr>
+              <NearbyRow key={order.id} order={order} selected={selectedIds.has(order.id)} onToggle={toggle} onOpen={goToNote} />
             ))}
             {results.length === 0 && (
               <tr>
-                <td colSpan={10} className="px-4 py-8 text-center text-btm-black/50">
+                <td colSpan={7} className="px-4 py-8 text-center text-btm-black/50">
                   No hay notas de pedido para mostrar.
                 </td>
               </tr>
@@ -273,5 +227,75 @@ export function NearbyResults({
         </div>
       )}
     </>
+  );
+}
+
+// Fila propia (en vez de un <tr onClick> suelto) para que tenga el mismo
+// feedback táctil instantáneo que el resto de las tablas de la app — un <tr>
+// no es nativamente interactivo, así que ":active" de CSS no es confiable en
+// touch y hay que trackear el estado de "presionado" a mano.
+function NearbyRow({
+  order,
+  selected,
+  onToggle,
+  onOpen,
+}: {
+  order: NearbyOrder;
+  selected: boolean;
+  onToggle: (id: string) => void;
+  onOpen: (order: NearbyOrder) => void;
+}) {
+  const [pressed, setPressed] = useState(false);
+  const productos = order.items
+    .map((it) => `${it.product?.name} (${PACKAGING_LABELS[it.tipo_envase as PackagingType]} x${it.cantidad})`)
+    .join(", ");
+
+  return (
+    <tr
+      onClick={() => onOpen(order)}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={() => setPressed(false)}
+      onPointerLeave={() => setPressed(false)}
+      onPointerCancel={() => setPressed(false)}
+      className={`cursor-pointer transition-colors duration-75 ${pressed ? "bg-black/[.05]" : "hover:bg-black/[.02]"}`}
+    >
+      <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
+        <input
+          type="checkbox"
+          checked={selected}
+          onChange={() => onToggle(order.id)}
+          className="h-4 w-4 cursor-pointer accent-btm-navy"
+        />
+      </td>
+      <td className="px-3 py-3">
+        <RowLink href={`/pedidos/${order.id}`} className="font-semibold text-btm-navy hover:text-btm-red">
+          {order.numero}
+        </RowLink>
+        <p className="btm-fig text-xs text-btm-black/50">{formatFecha(order.fecha)}</p>
+      </td>
+      <td className="px-3 py-3">
+        <p className="truncate">{order.cliente}</p>
+        {order.vendedor?.name && <p className="truncate text-xs text-btm-black/50">Vend. {order.vendedor.name}</p>}
+      </td>
+      <td className="px-3 py-3 text-btm-black/70">
+        <p className="truncate">
+          {order.localidad} ({order.provincia})
+        </p>
+        {order.distancia_km !== null && (
+          <span className="mt-0.5 inline-block rounded-full bg-btm-navy/10 px-2 py-0.5 text-[11px] font-semibold text-btm-navy">
+            {Math.round(order.distancia_km)} km
+          </span>
+        )}
+      </td>
+      <td className="truncate px-3 py-3 text-btm-black/70" title={productos}>
+        {productos}
+      </td>
+      <td className="px-3 py-3">
+        <LogisticaBadge estado={order.estado_logistica} />
+      </td>
+      <td className="px-3 py-3">
+        <ProduccionBadge estado={order.estado_produccion} />
+      </td>
+    </tr>
   );
 }
