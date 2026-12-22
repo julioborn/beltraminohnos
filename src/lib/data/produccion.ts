@@ -16,20 +16,33 @@ export async function getFormulas() {
   return data ?? [];
 }
 
+export const FORMULAS_ADMIN_PAGE_SIZE = 20;
+
 // Para la pantalla de administración de fórmulas: todas (activas e
 // inactivas, a diferencia de getFormulas que solo trae las activas para el
-// combobox de carga) con su desglose de ingredientes.
-export async function getFormulasAdmin() {
+// combobox de carga) con su desglose de ingredientes. Pagina del lado de la
+// base de datos (.range) en vez de traer todas las fórmulas con sus
+// ingredientes y recortar acá — con "muchísimas" fórmulas cargadas esa traída
+// completa era justo lo que hacía sentir pesado el botón "Fórmulas".
+export async function getFormulasAdminPage(page: number, pageSize: number = FORMULAS_ADMIN_PAGE_SIZE) {
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("formulas")
-    .select("id, codigo, nombre, set_total_kg, active, formula_ingredientes(id, item, plataforma, producto, set_kg)")
-    .order("nombre");
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize - 1;
 
-  return (data ?? []).map((f) => ({
+  const { data, count } = await supabase
+    .from("formulas")
+    .select("id, codigo, nombre, set_total_kg, active, formula_ingredientes(id, item, plataforma, producto, set_kg)", {
+      count: "exact",
+    })
+    .order("nombre")
+    .range(from, to);
+
+  const formulas = (data ?? []).map((f) => ({
     ...f,
     formula_ingredientes: [...f.formula_ingredientes].sort((a, b) => a.item - b.item),
   }));
+
+  return { formulas, totalCount: count ?? 0 };
 }
 
 // "plataforma" y "producto" son texto libre en formula_ingredientes (sin

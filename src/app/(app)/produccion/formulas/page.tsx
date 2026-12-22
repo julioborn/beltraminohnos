@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { canViewProduccion } from "@/lib/auth/role";
-import { getFormulasAdmin, getFormulaIngredienteOptions } from "@/lib/data/produccion";
+import { getFormulasAdminPage, getFormulaIngredienteOptions, FORMULAS_ADMIN_PAGE_SIZE } from "@/lib/data/produccion";
 import { NuevaFormulaSection } from "./nueva-formula-section";
 import { FormulasList } from "./formulas-list";
-
-const PAGE_SIZE = 20;
 
 export default async function FormulasPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   if (!(await canViewProduccion())) {
@@ -13,11 +11,14 @@ export default async function FormulasPage({ searchParams }: { searchParams: Pro
   }
 
   const { page: pageParam } = await searchParams;
-  const [allFormulas, { plataformas, productos }] = await Promise.all([getFormulasAdmin(), getFormulaIngredienteOptions()]);
+  const page = Math.max(1, Number(pageParam) || 1);
 
-  const totalPages = Math.max(1, Math.ceil(allFormulas.length / PAGE_SIZE));
-  const page = Math.min(Math.max(1, Number(pageParam) || 1), totalPages);
-  const formulas = allFormulas.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const [{ formulas, totalCount }, { plataformas, productos }] = await Promise.all([
+    getFormulasAdminPage(page, FORMULAS_ADMIN_PAGE_SIZE),
+    getFormulaIngredienteOptions(),
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(totalCount / FORMULAS_ADMIN_PAGE_SIZE));
 
   function pageHref(targetPage: number) {
     return `/produccion/formulas${targetPage > 1 ? `?page=${targetPage}` : ""}`;
@@ -43,10 +44,10 @@ export default async function FormulasPage({ searchParams }: { searchParams: Pro
 
       <FormulasList formulas={formulas} plataformas={plataformas} productos={productos} />
 
-      {allFormulas.length > 0 && (
+      {totalCount > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-btm-black/50">
-            Página {page} de {totalPages} · {allFormulas.length} fórmula{allFormulas.length === 1 ? "" : "s"}
+            Página {page} de {totalPages} · {totalCount} fórmula{totalCount === 1 ? "" : "s"}
           </p>
           <div className="flex items-center gap-2">
             {page > 1 ? (

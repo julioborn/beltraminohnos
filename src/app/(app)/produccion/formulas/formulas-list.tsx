@@ -43,7 +43,7 @@ export function FormulasList({
                 <button
                   type="button"
                   onClick={() => setEditingId(f.id)}
-                  className="rounded-md border border-black/15 px-3 py-1.5 text-xs font-semibold text-btm-black/70 hover:bg-black/5"
+                  className="cursor-pointer rounded-md border border-black/15 px-3 py-1.5 text-xs font-semibold text-btm-black/70 hover:bg-black/5"
                 >
                   Editar
                 </button>

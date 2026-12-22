@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { canViewProduccion } from "@/lib/auth/role";
 import { getTurnos, getConsumoMateriaPrima, type ProduccionFilters } from "@/lib/data/produccion";
 import { formatFecha } from "@/lib/format";
+import { cardClassName } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export default async function ProduccionPage({
   searchParams,
@@ -38,21 +40,33 @@ export default async function ProduccionPage({
         </Link>
       </div>
 
-      <form method="get" className="flex flex-col gap-3 rounded-lg border border-black/10 p-4 sm:flex-row sm:flex-wrap sm:items-end">
+      <form method="get" className={cn(cardClassName, "flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap sm:items-end")}>
         <div className="flex flex-col gap-1">
           <label htmlFor="desde" className="text-xs font-semibold uppercase tracking-wide text-btm-black/60">
             Desde
           </label>
-          <input id="desde" type="date" name="desde" defaultValue={params.desde} className="rounded-md border border-black/15 px-3 py-2 text-sm" />
+          <input
+            id="desde"
+            type="date"
+            name="desde"
+            defaultValue={params.desde}
+            className="rounded-md border border-black/15 px-3 py-2 text-sm focus:border-btm-navy focus:outline-none focus:ring-1 focus:ring-btm-navy"
+          />
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="hasta" className="text-xs font-semibold uppercase tracking-wide text-btm-black/60">
             Hasta
           </label>
-          <input id="hasta" type="date" name="hasta" defaultValue={params.hasta} className="rounded-md border border-black/15 px-3 py-2 text-sm" />
+          <input
+            id="hasta"
+            type="date"
+            name="hasta"
+            defaultValue={params.hasta}
+            className="rounded-md border border-black/15 px-3 py-2 text-sm focus:border-btm-navy focus:outline-none focus:ring-1 focus:ring-btm-navy"
+          />
         </div>
         <div className="flex gap-2">
-          <button type="submit" className="rounded-md bg-btm-navy px-5 py-2 text-sm font-semibold text-white hover:bg-btm-red">
+          <button type="submit" className="cursor-pointer rounded-md bg-btm-navy px-5 py-2 text-sm font-semibold text-white hover:bg-btm-red">
             Filtrar
           </button>
           {hasFilter && (

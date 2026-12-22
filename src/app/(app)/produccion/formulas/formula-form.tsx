@@ -126,7 +126,7 @@ export function FormulaForm({
           <button
             type="button"
             onClick={() => setIngredientes((prev) => [...prev, emptyIngrediente()])}
-            className="rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
+            className="cursor-pointer rounded-full border border-btm-navy px-3 py-1 text-xs font-semibold uppercase tracking-wide text-btm-navy hover:bg-btm-navy hover:text-white"
           >
             + Agregar ingrediente
           </button>
@@ -166,7 +166,7 @@ export function FormulaForm({
             <button
               type="button"
               onClick={() => setIngredientes((prev) => (prev.length > 1 ? prev.filter((i) => i.key !== ing.key) : prev))}
-              className="shrink-0 rounded-md px-2 py-1.5 text-xs font-semibold text-btm-red hover:bg-btm-red/10"
+              className="shrink-0 cursor-pointer rounded-md px-2 py-1.5 text-xs font-semibold text-btm-red hover:bg-btm-red/10"
             >
               Quitar
             </button>
@@ -203,7 +203,7 @@ export function FormulaForm({
         <button
           type="submit"
           disabled={pending}
-          className="self-start rounded-full bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
+          className="cursor-pointer self-start rounded-full bg-btm-navy px-6 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-white hover:bg-btm-red disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Guardando..." : formula ? "Guardar cambios" : "Crear fórmula"}
         </button>
@@ -211,7 +211,7 @@ export function FormulaForm({
           <button
             type="button"
             onClick={onDone}
-            className="rounded-full border border-black/15 px-6 py-2.5 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
+            className="cursor-pointer rounded-full border border-black/15 px-6 py-2.5 text-xs font-semibold uppercase tracking-wide text-btm-black/70 hover:bg-black/5"
           >
             Cancelar
           </button>
