@@ -194,7 +194,7 @@ export default async function NotaDetallePage({
         </div>
 
         <Card title="Acciones">
-          <div className="flex flex-col gap-3">
+          <div className="flex h-full flex-1 flex-col gap-3">
             {marcarFabricadoAction && (
               <form action={marcarFabricadoAction}>
                 <button
@@ -229,7 +229,7 @@ export default async function NotaDetallePage({
                 </div>
               )
             )}
-            <div className="flex flex-col gap-2 border-t border-black/5 pt-3">
+            <div className="mt-auto flex flex-col gap-2 border-t border-black/5 pt-3">
               <div className="flex gap-2">
                 <a
                   href={`/pedidos/${order.id}/pdf`}
