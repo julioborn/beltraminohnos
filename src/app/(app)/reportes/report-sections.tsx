@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { formatUsd } from "@/lib/format";
 import { ClienteIcon, VendedorIcon, ZonaIcon, ProductoIcon } from "@/components/report-icons";
@@ -46,6 +46,7 @@ export function ReportSections({
   const [open, setOpen] = useState<SectionKey | null>(isSectionKey(initialSection) ? initialSection : null);
   const [desdeValue, setDesdeValue] = useState(desde ?? "");
   const [hastaValue, setHastaValue] = useState(hasta ?? "");
+  const [pending, startTransition] = useTransition();
   const hasFilter = Boolean(desdeValue || hastaValue);
 
   function toggle(key: SectionKey) {
@@ -57,6 +58,10 @@ export function ReportSections({
   // usan los demás filtros de la app (VentasFilter, PanelSucursalSelect):
   // arma la URL a mano y navega con el router, así la sección que estaba
   // abierta viaja junto con desde/hasta sin depender de un <input hidden>.
+  // startTransition hace que "pending" quede true durante toda la
+  // navegación (incluida la carga de los nuevos datos en el servidor), no
+  // solo el instante del click — así el spinner realmente representa que
+  // está cargando, en vez de desaparecer antes de tiempo.
   function applyFilter(e: React.FormEvent) {
     e.preventDefault();
     const params = new URLSearchParams(searchParams);
@@ -66,7 +71,9 @@ export function ReportSections({
     else params.delete("hasta");
     if (open) params.set("section", open);
     else params.delete("section");
-    router.push(`/reportes?${params.toString()}`);
+    startTransition(() => {
+      router.push(`/reportes?${params.toString()}`);
+    });
   }
 
   function clearFilter() {
@@ -74,7 +81,9 @@ export function ReportSections({
     setHastaValue("");
     const params = new URLSearchParams();
     if (open) params.set("section", open);
-    router.push(`/reportes${params.toString() ? `?${params.toString()}` : ""}`);
+    startTransition(() => {
+      router.push(`/reportes${params.toString() ? `?${params.toString()}` : ""}`);
+    });
   }
 
   return (
@@ -89,7 +98,8 @@ export function ReportSections({
             type="date"
             value={desdeValue}
             onChange={(e) => setDesdeValue(e.target.value)}
-            className="rounded-md border border-black/15 px-3 py-2 text-sm"
+            disabled={pending}
+            className="rounded-md border border-black/15 px-3 py-2 text-sm focus:border-btm-navy focus:outline-none focus:ring-1 focus:ring-btm-navy disabled:opacity-60"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -101,21 +111,33 @@ export function ReportSections({
             type="date"
             value={hastaValue}
             onChange={(e) => setHastaValue(e.target.value)}
-            className="rounded-md border border-black/15 px-3 py-2 text-sm"
+            disabled={pending}
+            className="rounded-md border border-black/15 px-3 py-2 text-sm focus:border-btm-navy focus:outline-none focus:ring-1 focus:ring-btm-navy disabled:opacity-60"
           />
         </div>
-        <div className="flex gap-2">
-          <button type="submit" className="rounded-md bg-btm-navy px-5 py-2 text-sm font-semibold text-white hover:bg-btm-red">
-            Filtrar
+        <div className="flex items-center gap-2">
+          <button
+            type="submit"
+            disabled={pending}
+            className="cursor-pointer rounded-md bg-btm-navy px-5 py-2 text-sm font-semibold text-white hover:bg-btm-red disabled:cursor-wait disabled:opacity-60"
+          >
+            {pending ? "Filtrando..." : "Filtrar"}
           </button>
           {hasFilter && (
             <button
               type="button"
               onClick={clearFilter}
-              className="rounded-md border border-black/15 px-4 py-2 text-sm font-semibold text-btm-black/70 hover:bg-black/5"
+              disabled={pending}
+              className="cursor-pointer rounded-md border border-black/15 px-4 py-2 text-sm font-semibold text-btm-black/70 hover:bg-black/5 disabled:cursor-wait disabled:opacity-60"
             >
               Limpiar
             </button>
+          )}
+          {pending && (
+            <span
+              className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-btm-navy/30 border-t-btm-navy"
+              aria-hidden
+            />
           )}
         </div>
       </form>
